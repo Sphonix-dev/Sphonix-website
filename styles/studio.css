@@ -47,7 +47,28 @@ html[data-motion=full] body.sphonix-site #growth-system{height:clamp(2750px,425v
  body.sphonix-site #footer .foot-services{font-size:13px}
 }
 
-@media(max-width:767px){body.sphonix-site #growth-diagnostic .sx-atmosphere{display:none} body.sphonix-site #capabilities .sxv42-stage{padding-top:42px} body.sphonix-site #capabilities {scroll-margin-top:0}}
+@media(max-width:767px){
+  body.sphonix-site #growth-diagnostic .sx-atmosphere{display:none}
+  body.sphonix-site #capabilities .sxv42-stage{padding-top:114px}
+  body.sphonix-site #capabilities{scroll-margin-top:80px}
+  body.sphonix-site #sphonix-cms{padding-top:104px!important;overflow:clip}
+  body.sphonix-site #sphonix-cms .actor{width:100%!important;max-width:340px}
+  body.sphonix-site #sphonix-cms .label{font-size:11px;letter-spacing:.12em}
+  body.sphonix-site #sphonix-cms .choices button{padding-inline:8px;font-size:12px}
+  body.sphonix-site :is(#growth-system,#manifesto,#capabilities,#sphonix-cms,#our-process,#growth-diagnostic,#sx-enquiry){scroll-margin-top:80px}
+  body.sphonix-site #sx-enquiry{overflow:clip}
+  body.sphonix-site .sxg11x-logos img[src*="woocommerce"]{min-width:68px;width:auto!important;height:24px!important;object-fit:contain}
+}
+@media(max-width:960px){
+  body.sphonix-site .sx-cinema-nav{padding-inline:18px;padding-block:14px}
+  body.sphonix-site .sx-cinema-nav img{width:132px;height:auto}
+  body.sphonix-site .sx-cinema-nav.over-content{
+    background:rgba(4,4,15,0.92)!important;
+    backdrop-filter:blur(18px) saturate(140%)!important;
+    -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+    border-bottom:1px solid rgba(191,164,255,0.18)!important;
+  }
+}
 
 /* V2 navigation and paired hero actions */
 body.sphonix-site .sx-cinema-nav {
