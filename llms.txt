@@ -1,0 +1,52 @@
+# Sphonix
+
+> Sphonix is an AI-powered performance and growth marketing agency connecting strategy, paid media, creative, SEO, web development and intelligent automation into one compounding growth system.
+
+- Website: https://sphonix.com
+- Consultation & Briefs: https://sphonix.com/contact/
+- Email: hello@sphonix.com
+- Phone / WhatsApp: +92 344 8585782
+- Sitemap: https://sphonix.com/sitemap.xml
+- RSS Feed: https://sphonix.com/rss.xml
+- Full Reference: https://sphonix.com/llms-full.txt
+
+## Core Services
+
+- [Performance Marketing](https://sphonix.com/services/performance-marketing/): Paid media strategy, budget allocation and revenue-linked attribution across search and social.
+- [Google Ads & PPC Management](https://sphonix.com/services/google-ads/): Search, Shopping and Performance Max campaigns tied to qualified enquiries and orders.
+- [Meta & TikTok Paid Social](https://sphonix.com/services/paid-social/): Audience strategy, performance creative testing and conversion tracking on Meta and TikTok.
+- [SEO & AI Search (AEO)](https://sphonix.com/services/seo/): Technical SEO, commercial service pages, structured data and Answer Engine Optimization.
+- [Performance Creative & Content](https://sphonix.com/services/content-creative/): Ad concepts, product demonstrations and conversion copywriting built around buyer objections.
+- [WordPress, Shopify & Web Development](https://sphonix.com/services/web-development/): Fast conversion-focused websites, headless Astro + WordPress builds, Shopify and WooCommerce stores.
+- [Conversion Rate Optimization (CRO)](https://sphonix.com/services/conversion-optimization/): Funnel diagnostics, focused landing pages and structured A/B testing plans.
+- [Ecommerce Growth](https://sphonix.com/services/ecommerce-growth/): Unit-economics acquisition, merchandising, checkout optimization and retention systems.
+- [Lead Generation](https://sphonix.com/services/lead-generation/): End-to-end ad targeting, qualification forms and sales handoff systems for B2B and services.
+- [AI & Marketing Automation](https://sphonix.com/services/ai-automation/): n8n workflows, WhatsApp Business automation, CRM routing and AI assistants with human handoff.
+
+## Strategy & Company
+
+- [About Sphonix](https://sphonix.com/about/): Agency positioning, multi-industry experience and how AI supports strategy and execution.
+- [Our Approach](https://sphonix.com/approach/): How Sphonix aligns lead quality, checkout friction and follow-up speed into one system.
+- [Strategy Examples](https://sphonix.com/work/): Clearly labeled illustrative growth architectures across acquisition, ecommerce and operations.
+- [Growth Diagnostic](https://sphonix.com/growth-diagnostic/): Structured review of acquisition, landing page conversion and follow-up bottlenecks.
+
+## Editorial Guides (Blog)
+
+- [Blog Index](https://sphonix.com/blog/): All practical guides on paid media, SEO, AI search, CRO and automation.
+- [How to calculate customer acquisition cost](https://sphonix.com/insights/customer-acquisition-cost/)
+- [Google Ads vs Meta Ads for lead generation](https://sphonix.com/insights/google-ads-vs-meta-ads/)
+- [WordPress vs Shopify for growing businesses](https://sphonix.com/insights/wordpress-vs-shopify/)
+- [Practical n8n workflows for marketing teams](https://sphonix.com/insights/n8n-marketing-workflows/)
+- [Technical SEO checklist for business websites](https://sphonix.com/insights/technical-seo-checklist/)
+- [How AI is changing search discovery](https://sphonix.com/insights/ai-search-discovery/)
+- [Follow the click to the sale](https://sphonix.com/insights/ad-to-sale/)
+- [Which leads become customers?](https://sphonix.com/insights/lead-quality/)
+- [From chat to sales (WhatsApp handoff)](https://sphonix.com/insights/whatsapp-handoff/)
+- [How much can you spend per click?](https://sphonix.com/insights/google-ads-budget/)
+- [Which service page should you fix first?](https://sphonix.com/insights/seo-service-pages/)
+- [Why shoppers leave checkout](https://sphonix.com/insights/checkout-friction/)
+
+## Legal
+
+- [Privacy Policy](https://sphonix.com/privacy/)
+- [Website Terms](https://sphonix.com/terms/)

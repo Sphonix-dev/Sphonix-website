@@ -176,10 +176,15 @@
         if (!res.ok || !data.ok) {
           throw new Error(data.message || `Server responded with ${res.status}`);
         }
+        const successMsg = data.message || 'Thank you! Your project brief has been received. We will reply shortly.';
         statusEl.className = 'sx-modal-status is-success';
-        statusEl.textContent = data.message || 'Thank you! Your project brief has been received. We will reply shortly.';
+        statusEl.textContent = successMsg;
         emitAnalytics('enquiry_submitted', { service, source: 'project_modal' });
         form.reset();
+        setTimeout(() => {
+          closeModal();
+          showThankYouToast(successMsg);
+        }, 900);
       } catch {
         const waText = encodeURIComponent(
           `Hi Sphonix, I'm ${name} (${email}${phone ? ', ' + phone : ''}). Service: ${service}. Brief: ${brief}`
@@ -194,6 +199,29 @@
     });
 
     return dialog;
+  }
+
+  function showThankYouToast(message) {
+    let toast = document.getElementById('sx-thankyou-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'sx-thankyou-toast';
+      toast.className = 'sx-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      document.body.appendChild(toast);
+    }
+    toast.innerHTML = `<span class="sx-toast-icon" aria-hidden="true">✓</span><span class="sx-toast-text"></span><button type="button" class="sx-toast-close" aria-label="Dismiss notification">&times;</button>`;
+    toast.querySelector('.sx-toast-text').textContent = message;
+    toast.hidden = false;
+    toast.classList.add('is-visible');
+    const dismiss = () => {
+      toast.classList.remove('is-visible');
+      setTimeout(() => { toast.hidden = true; }, 250);
+    };
+    toast.querySelector('.sx-toast-close').onclick = dismiss;
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(dismiss, 6500);
   }
 
   function preselectService(dlg) {

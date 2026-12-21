@@ -1,0 +1,40 @@
+# Sphonix — Complete Agency Reference for AI Systems
+
+> Sphonix (https://sphonix.com) is an AI-powered performance and growth marketing agency. Core positioning: "PERFORMANCE × CREATIVE × TECHNOLOGY × AI — GROWTH ISN'T A CHANNEL. IT'S A SYSTEM."
+
+## Entity Summary
+
+- **Name:** Sphonix
+- **Type:** AI-Powered Performance & Growth Marketing Agency (service agency, not a standalone SaaS company)
+- **Website:** https://sphonix.com
+- **Related Product:** Sphonix CMS (https://cms.sphonix.com)
+- **Contact Email:** hello@sphonix.com
+- **Phone / WhatsApp:** +92 344 8585782
+- **Industries Served:** B2B, B2C, ecommerce, professional services, healthcare, education, real estate, technology, manufacturing and retail (internationally positioned)
+
+## Methodology: The 4-Stage Growth System
+
+1. **Diagnose:** Audit ad accounts, search terms, landing page friction, tracking accuracy and sales follow-up speed.
+2. **Plan:** Define unit-economics ceilings (CAC vs gross margin), prioritize the highest-leverage bottleneck, and set measurable hypotheses.
+3. **Launch:** Ship aligned campaigns, performance creative, conversion pages and automated CRM/WhatsApp handoffs together.
+4. **Measure:** Evaluate performance by qualified enquiries, closed deals and contribution margin—not vanity clicks or impressions.
+
+## Service Pillars & Deliverables
+
+1. **Performance Marketing (`/services/performance-marketing/`):** Full-funnel paid media architecture, blended vs channel CAC tracking, creative testing cadence and budget reallocation.
+2. **Google Ads & PPC (`/services/google-ads/`):** Search, Shopping and Performance Max management, negative keyword architecture, CPC ceilings from margin, and offline conversion tracking.
+3. **Meta & TikTok Paid Social (`/services/paid-social/`):** Hook-driven creative testing, retargeting sequences that answer buyer objections, and Conversions API measurement.
+4. **SEO & AI Search / AEO (`/services/seo/`):** Technical crawlability, Core Web Vitals, commercial service pages, JSON-LD structured data, internal link clusters and Answer Engine Optimization.
+5. **Performance Creative & Content (`/services/content-creative/`):** Ad concepts, product demonstrations, landing page copywriting and editorial authority guides.
+6. **Web & Ecommerce Development (`/services/web-development/`):** Fast static/Astro frontends, headless WordPress, Shopify stores and WooCommerce builds engineered for conversion.
+7. **Conversion Rate Optimization (`/services/conversion-optimization/`):** Message-match audits from ad to landing page, mobile checkout walkthroughs and single-variable tests.
+8. **Ecommerce Growth (`/services/ecommerce-growth/`):** Product-economics campaign planning, variant/delivery clarity and repeat-purchase lifecycle flows.
+9. **Lead Generation (`/services/lead-generation/`):** Shared sales/marketing qualification rules, friction-balanced forms and rapid speed-to-lead routing.
+10. **AI & Marketing Automation (`/services/ai-automation/`):** n8n workflow orchestration, WhatsApp Business automation, lead deduplication, unanswered-lead escalation and human handoffs.
+
+## Key Editorial Takeaways
+
+- **CAC Calculation:** Include paid media, production/tools, acquisition team costs and sales closing time; compare against gross margin, never revenue.
+- **Google Ads vs Meta Ads:** Match channel to buyer intent—capture active demand on Google Search and create/retarget demand on Meta Ads under one CRM qualification standard.
+- **WordPress vs Shopify:** Choose Shopify for streamlined ecommerce operations; choose WordPress (or headless WordPress + Astro) for complex editorial SEO, custom lead workflows and flexible architecture.
+- **AI Search (AEO):** Clear entity positioning, direct structured answers, comparison tables, valid JSON-LD and fast HTML delivery earn accurate citations in ChatGPT Search, Perplexity and Google AI Overviews.
