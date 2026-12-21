@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sphonix Blog — Performance Marketing, SEO &amp; Automation</title>
+    <link>https://sphonix.com/blog/</link>
+    <description>Practical guides on performance marketing, Google Ads, paid social, SEO, AI search, ecommerce conversion and WhatsApp automation.</description>
+    <language>en</language>
+    <atom:link href="https://sphonix.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How AI changes search discovery.</title>
+      <link>https://sphonix.com/insights/ai-search-discovery/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/ai-search-discovery/</guid>
+      <description>How Answer Engine Optimization (AEO) helps your brand get cited accurately in ChatGPT Search, Perplexity and Google AI Overviews.</description>
+      <category>SEO and AI Search</category>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Technical SEO checklist.</title>
+      <link>https://sphonix.com/insights/technical-seo-checklist/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/technical-seo-checklist/</guid>
+      <description>A prioritized technical SEO checklist covering crawlability, indexation, Core Web Vitals, structured data and internal links.</description>
+      <category>SEO and AI Search</category>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Practical n8n workflows.</title>
+      <link>https://sphonix.com/insights/n8n-marketing-workflows/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/n8n-marketing-workflows/</guid>
+      <description>Four reliable n8n automations that eliminate manual lead routing, reporting delays and missed follow-ups.</description>
+      <category>Marketing Automation</category>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>WordPress vs Shopify.</title>
+      <link>https://sphonix.com/insights/wordpress-vs-shopify/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/wordpress-vs-shopify/</guid>
+      <description>How to choose between WordPress with WooCommerce and Shopify based on catalog complexity, content needs and maintenance.</description>
+      <category>Web Development</category>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Google Ads vs Meta Ads.</title>
+      <link>https://sphonix.com/insights/google-ads-vs-meta-ads/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/google-ads-vs-meta-ads/</guid>
+      <description>When to capture active search demand on Google Ads, when to create demand on Meta Ads, and how to run both together.</description>
+      <category>Paid Social</category>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How to calculate acquisition cost.</title>
+      <link>https://sphonix.com/insights/customer-acquisition-cost/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/customer-acquisition-cost/</guid>
+      <description>A practical formula for calculating true customer acquisition cost across media spend, creative, tools and sales time.</description>
+      <category>Performance Marketing</category>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Why shoppers leave checkout.</title>
+      <link>https://sphonix.com/insights/checkout-friction/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/checkout-friction/</guid>
+      <description>A mobile checkout walkthrough for spotting delivery surprises, payment issues and lost selections.</description>
+      <category>Ecommerce Growth</category>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Which service page should you fix first?</title>
+      <link>https://sphonix.com/insights/seo-service-pages/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/seo-service-pages/</guid>
+      <description>Use search queries, customer questions and enquiry records to choose the next SEO improvement.</description>
+      <category>SEO and AI Search</category>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>How much can you spend per click?</title>
+      <link>https://sphonix.com/insights/google-ads-budget/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/google-ads-budget/</guid>
+      <description>Work backwards from your margin and sales close rate to set a starting Google Ads budget.</description>
+      <category>Google Ads</category>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>From chat to sales.</title>
+      <link>https://sphonix.com/insights/whatsapp-handoff/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/whatsapp-handoff/</guid>
+      <description>Design a WhatsApp conversation that gives the next person enough context to respond.</description>
+      <category>AI and WhatsApp Chatbots</category>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Which leads become customers?</title>
+      <link>https://sphonix.com/insights/lead-quality/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/lead-quality/</guid>
+      <description>A practical way for sales and marketing to agree on what counts as a qualified enquiry.</description>
+      <category>Performance Marketing</category>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Follow the click to the sale.</title>
+      <link>https://sphonix.com/insights/ad-to-sale/</link>
+      <guid isPermaLink="true">https://sphonix.com/insights/ad-to-sale/</guid>
+      <description>How to check whether an ad and its landing page make the same promise.</description>
+      <category>Conversion Optimization</category>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

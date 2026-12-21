@@ -1,0 +1,21 @@
+{
+  "name": "Sphonix — AI-Powered Performance Marketing Agency",
+  "short_name": "Sphonix",
+  "description": "We connect strategy, performance marketing, creative, technology and intelligent automation into one growth system engineered to compound.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020207",
+  "theme_color": "#020207",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/media/Sphonix-logo-03-qskcptr7naafizkqt8opqhtprec1zwl7b92de5uayo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

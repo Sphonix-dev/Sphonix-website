@@ -23,6 +23,9 @@ body .inside-action:hover {box-shadow:0 5px 26px #984ae677}
 #details ul {list-style:none;padding:0}
 #details li {position:relative;padding:15px 0 15px 28px;border-bottom:1px solid #ffffff14}
 #details li::before {content:'↗';position:absolute;left:0;color:#bba2ff}
+#details table {width:100%;border-collapse:collapse;margin:28px 0;font-size:15px;display:block;overflow-x:auto}
+#details th,#details td {text-align:left;padding:12px 14px;border-bottom:1px solid #ffffff22;color:#dcd9ec}
+#details th {color:#fff;font-weight:700;background:#15122a;border-bottom-color:#bbaaff55}
 #details .guide-link {display:block;max-width:none;border-bottom:1px solid #ffffff1c;padding:20px 0;margin:0}
 #details .guide-link {font-weight:650;font-size:clamp(20px,2vw,28px);text-decoration:none}
 #details .guide-link span {display:block;font-size:16px;font-weight:420;color:#d2cde2;line-height:1.6;margin-top:8px}

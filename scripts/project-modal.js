@@ -20,6 +20,10 @@
   let dialog = null;
   let lastTrigger = null;
 
+  function emitAnalytics(eventName, params = {}) {
+    window.dispatchEvent(new CustomEvent('sx:analytics', { detail: { eventName, params } }));
+  }
+
   function buildDialog() {
     if (dialog) return dialog;
     dialog = document.createElement('dialog');
@@ -174,13 +178,15 @@
         }
         statusEl.className = 'sx-modal-status is-success';
         statusEl.textContent = data.message || 'Thank you! Your project brief has been received. We will reply shortly.';
+        emitAnalytics('enquiry_submitted', { service, source: 'project_modal' });
         form.reset();
-      } catch (err) {
+      } catch {
         const waText = encodeURIComponent(
           `Hi Sphonix, I'm ${name} (${email}${phone ? ', ' + phone : ''}). Service: ${service}. Brief: ${brief}`
         );
         statusEl.className = 'sx-modal-status is-error';
         statusEl.innerHTML = `Could not reach the WordPress form endpoint right now. You can send this directly on <a href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>.`;
+        emitAnalytics('enquiry_fallback', { service, source: 'project_modal' });
       } finally {
         submitBtn.disabled = false;
         if (submitBtn.dataset.orig) submitBtn.innerHTML = submitBtn.dataset.orig;
@@ -207,6 +213,7 @@
     statusEl.className = 'sx-modal-status';
     document.documentElement.classList.add('sx-modal-open');
     dlg.showModal();
+    emitAnalytics('project_modal_open', { path: location.pathname });
     const firstInput = dlg.querySelector('input[name="name"]');
     if (firstInput) firstInput.focus();
   }
