@@ -1,0 +1,1432 @@
+
+
+/* =========================================================
+   FOUNDATION
+========================================================= */
+
+.sx6{
+
+    --blue:#397cff;
+    --violet:#765aff;
+    --pink:#ca4cff;
+    --coral:#ff697f;
+
+    position:relative;
+
+    width:100%;
+    height:100svh;
+
+    min-height:720px;
+
+    overflow:hidden;
+
+    isolation:isolate;
+
+    background:#020207;
+
+    color:#f7f7fa;
+
+    z-index:10;
+
+    font-family:
+        Inter,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+}
+
+
+.sx6 *,
+.sx6 *::before,
+.sx6 *::after{
+    box-sizing:border-box;
+}
+
+
+/* =========================================================
+   REMOVE PREVIOUS CURSOR SYSTEMS
+========================================================= */
+
+.sx-cursor,
+.sx-cursor-dot,
+.sx-cursor-ring,
+.sx-cursor-follower,
+.sx-cursor-label,
+.sxp-cursor-dot,
+.sxp-cursor-ring,
+.sxp-cursor-label,
+.sx3-cursor-dot,
+.sx3-cursor-ring,
+.sx3-cursor-label,
+.sx4-cursor-dot,
+.sx4-cursor-ring,
+.sx4-cursor-label,
+.sx5-cdot,
+.sx5-cring,
+.sx5-clabel{
+    display:none!important;
+}
+
+
+/* =========================================================
+   THREE.JS
+========================================================= */
+
+.sx6-webgl{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:2;
+
+    pointer-events:none;
+
+    overflow:hidden;
+}
+
+
+.sx6-canvas{
+
+    display:block;
+
+    width:100%;
+    height:100%;
+}
+
+
+/* =========================================================
+   BACKGROUND FX
+========================================================= */
+
+.sx6-fx{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:3;
+
+    pointer-events:none;
+}
+
+
+.sx6-glow{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:min(860px,67vw);
+
+    aspect-ratio:1;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(108,82,255,.095) 0%,
+            rgba(77,57,205,.035) 39%,
+            transparent 69%
+        );
+
+    filter:blur(46px);
+}
+
+
+.sx6-pointer-glow{
+
+    position:absolute;
+
+    left:0;
+    top:0;
+
+    width:560px;
+    height:560px;
+
+    margin:
+        -280px 0 0 -280px;
+
+    border-radius:50%;
+
+    opacity:0;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(57,124,255,.14),
+            rgba(118,90,255,.09) 27%,
+            rgba(202,76,255,.045) 48%,
+            transparent 72%
+        );
+
+    filter:blur(48px);
+
+    mix-blend-mode:screen;
+
+    will-change:transform;
+
+    transition:
+        opacity .3s ease;
+}
+
+
+.sx6.pointer-active
+.sx6-pointer-glow{
+    opacity:1;
+}
+
+
+.sx6-vignette{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            transparent 23%,
+            rgba(2,2,7,.05) 51%,
+            rgba(2,2,7,.48) 84%,
+            #020207 100%
+        ),
+
+        linear-gradient(
+            180deg,
+            rgba(2,2,7,.30) 0%,
+            transparent 23%,
+            transparent 73%,
+            rgba(2,2,7,.50) 100%
+        );
+}
+
+
+/* =========================================================
+   GHOST TYPE
+========================================================= */
+
+.sx6-ghost{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:1;
+
+    overflow:hidden;
+
+    pointer-events:none;
+
+    user-select:none;
+}
+
+
+.sx6-ghost span{
+
+    position:absolute;
+
+    color:transparent;
+
+    -webkit-text-stroke:
+        1px rgba(135,109,255,.027);
+
+    font-weight:900;
+
+    line-height:.75;
+
+    letter-spacing:-.08em;
+}
+
+
+.sx6-ghost span:first-child{
+
+    right:-6vw;
+
+    top:11vh;
+
+    font-size:
+        clamp(170px,25vw,470px);
+
+    transform:
+        rotate(-5deg);
+}
+
+
+.sx6-ghost span:last-child{
+
+    left:-7vw;
+
+    bottom:-5vh;
+
+    font-size:
+        clamp(170px,23vw,430px);
+
+    transform:
+        rotate(3deg);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.sx6-content{
+
+    position:relative;
+
+    z-index:20;
+
+    width:min(1400px,94vw);
+
+    height:100%;
+
+    margin:auto;
+
+    padding:
+
+        clamp(145px,16vh,185px)
+        20px
+        clamp(105px,10vh,135px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    perspective:1400px;
+}
+
+
+/* =========================================================
+   KICKER
+========================================================= */
+
+.sx6-kicker{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-bottom:
+        clamp(23px,2.8vh,31px);
+
+    color:
+        rgba(240,241,248,.42);
+
+    font-size:
+        clamp(7px,.60vw,9px);
+
+    font-weight:650;
+
+    letter-spacing:.19em;
+}
+
+
+.sx6-kicker i{
+
+    color:
+        rgba(132,107,255,.68);
+
+    font-style:normal;
+}
+
+
+.sx6-ai{
+
+    color:
+        rgba(189,135,255,.85);
+}
+
+
+/* =========================================================
+   TYPE WORLD
+========================================================= */
+
+.sx6-type-world{
+
+    width:100%;
+
+    transform-style:
+        preserve-3d;
+
+    perspective:1200px;
+
+    will-change:transform;
+}
+
+
+.sx6-title{
+
+    width:100%;
+
+    margin:0;
+
+    color:#f6f6f8;
+
+    font-size:
+        clamp(61px,7.6vw,140px);
+
+    line-height:.82;
+
+    letter-spacing:-.072em;
+
+    font-weight:790;
+
+    text-transform:uppercase;
+}
+
+
+.sx6-mask{
+
+    display:block;
+
+    overflow:hidden;
+
+    padding:
+        .04em .06em
+        .065em;
+}
+
+
+.sx6-line{
+
+    display:block;
+
+    transform-origin:center;
+
+    will-change:
+        transform,
+        filter,
+        opacity;
+}
+
+
+.sx6-l2{
+    font-size:.87em;
+}
+
+
+.sx6-l3{
+
+    color:transparent;
+
+    background:
+
+        linear-gradient(
+            100deg,
+            #397cff 0%,
+            #765aff 31%,
+            #ca4cff 65%,
+            #ff697f 100%
+        );
+
+    background-size:
+        200% 100%;
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    filter:
+
+        drop-shadow(
+            0 0 17px
+            rgba(115,86,255,.10)
+        );
+
+    animation:
+
+        sx6Gradient
+        7s ease-in-out
+        infinite alternate;
+}
+
+
+/* =========================================================
+   COPY
+========================================================= */
+
+.sx6-support{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    will-change:
+        transform,
+        opacity;
+}
+
+
+.sx6-copy{
+
+    width:min(690px,92%);
+
+    margin:
+        clamp(25px,3vh,33px)
+        auto 0;
+
+    color:
+        rgba(226,228,240,.64);
+
+    font-size:
+        clamp(13px,.96vw,16px);
+
+    line-height:1.7;
+
+    text-wrap:balance;
+}
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
+
+.sx6-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:14px;
+
+    margin-top:
+        clamp(27px,3vh,34px);
+}
+
+
+/* PRIMARY */
+
+.sx6-primary{
+
+    position:relative;
+
+    min-height:54px;
+
+    padding:
+        0 26px 0 29px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:22px;
+
+    overflow:hidden;
+
+    border-radius:999px;
+
+    color:#fff!important;
+
+    text-decoration:none!important;
+
+    font-size:10px;
+
+    font-weight:700;
+
+    letter-spacing:.095em;
+
+    background:
+
+        linear-gradient(
+            100deg,
+            var(--blue),
+            var(--violet),
+            var(--pink),
+            var(--coral)
+        );
+
+    background-size:
+        180% 100%;
+
+    box-shadow:
+
+        0 13px 42px
+        rgba(85,64,255,.17);
+
+    animation:
+
+        sx6Button
+        7s ease infinite;
+}
+
+
+.sx6-primary::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:-80px;
+
+    top:-45%;
+
+    width:50px;
+
+    height:190%;
+
+    transform:
+        rotate(24deg);
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.34),
+            transparent
+        );
+
+    transition:
+
+        left .72s
+        cubic-bezier(.2,.75,.2,1);
+}
+
+
+.sx6-primary:hover::before{
+
+    left:
+        calc(100% + 35px);
+}
+
+
+.sx6-primary i{
+
+    font-size:16px;
+
+    font-style:normal;
+
+    transition:
+        transform .3s ease;
+}
+
+
+.sx6-primary:hover i{
+
+    transform:
+        translate(3px,-3px);
+}
+
+
+/* SHOWREEL */
+
+.sx6-showreel{
+
+    min-height:54px;
+
+    padding:
+        6px 18px 6px 7px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:11px;
+
+    appearance:none;
+
+    outline:0;
+
+    border:
+
+        1px solid
+        rgba(128,103,255,.22);
+
+    border-radius:999px;
+
+    color:
+        rgba(255,255,255,.67);
+
+    background:
+        rgba(8,7,18,.38);
+
+    backdrop-filter:
+        blur(12px);
+
+    font-family:inherit;
+
+    font-size:10px;
+
+    font-weight:650;
+
+    letter-spacing:.09em;
+
+    transition:
+        color .25s ease,
+        border-color .25s ease,
+        background .25s ease;
+}
+
+
+.sx6-showreel:hover{
+
+    color:#fff;
+
+    border-color:
+        rgba(147,116,255,.52);
+
+    background:
+        rgba(77,54,150,.10);
+}
+
+
+.sx6-showreel b{
+
+    width:39px;
+
+    height:39px;
+
+    flex:0 0 39px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    font-size:8px;
+
+    border:
+
+        1px solid
+        rgba(137,110,255,.29);
+
+    background:
+        rgba(118,90,255,.10);
+}
+
+
+.sx6-showreel i{
+
+    color:
+        rgba(158,117,255,.65);
+
+    font-style:normal;
+}
+
+
+/* =========================================================
+   BOTTOM UI
+========================================================= */
+
+.sx6-bottom{
+
+    position:absolute;
+
+    z-index:25;
+
+    left:
+        clamp(25px,4vw,62px);
+
+    right:
+        clamp(25px,4vw,62px);
+
+    bottom:
+        clamp(22px,3vh,36px);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    pointer-events:none;
+}
+
+
+.sx6-status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    color:
+        rgba(255,255,255,.22);
+
+    font-size:7px;
+
+    font-weight:650;
+
+    letter-spacing:.18em;
+}
+
+
+.sx6-status i{
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#806cff;
+
+    box-shadow:
+        0 0 11px
+        rgba(128,108,255,.87);
+
+    animation:
+        sx6Pulse
+        2.2s ease infinite;
+}
+
+
+.sx6-scroll{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:
+        rgba(255,255,255,.21);
+
+    font-size:7px;
+
+    font-weight:650;
+
+    letter-spacing:.17em;
+}
+
+
+.sx6-scroll > i{
+
+    position:relative;
+
+    width:58px;
+
+    height:1px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.07);
+}
+
+
+.sx6-scroll b{
+
+    position:absolute;
+
+    top:0;
+
+    left:-45%;
+
+    width:45%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            #765aff,
+            #ca4cff
+        );
+
+    animation:
+        sx6Scroll
+        2.1s ease-in-out
+        infinite;
+}
+
+
+/* =========================================================
+   HANDOFF
+========================================================= */
+
+.sx6-handoff{
+
+    position:absolute;
+
+    z-index:35;
+
+    left:50%;
+
+    bottom:42px;
+
+    transform:
+        translate(-50%,16px);
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    white-space:nowrap;
+
+    color:
+        rgba(255,255,255,.28);
+
+    font-size:7px;
+
+    font-weight:650;
+
+    letter-spacing:.18em;
+}
+
+
+.sx6-handoff i{
+
+    width:52px;
+
+    height:1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--violet),
+            var(--pink)
+        );
+}
+
+
+.sx6-handoff strong{
+
+    color:
+        rgba(186,133,255,.80);
+
+    font-size:inherit;
+}
+
+
+/* =========================================================
+   TRANSITION SPACE
+========================================================= */
+
+.sx6-transition-space{
+
+    width:100%;
+
+    height:0;
+
+    margin:0;
+
+    padding:0;
+
+    background:#020207;
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   CURSOR
+========================================================= */
+
+@media(hover:hover) and (pointer:fine){
+
+    html.sx6-cursor-active,
+    html.sx6-cursor-active body,
+    html.sx6-cursor-active a,
+    html.sx6-cursor-active button{
+
+        cursor:none!important;
+    }
+
+}
+
+
+.sx6-dot,
+.sx6-ring,
+.sx6-label{
+
+    position:fixed;
+
+    left:0;
+    top:0;
+
+    pointer-events:none;
+
+    opacity:0;
+}
+
+
+.sx6-dot{
+
+    z-index:2147483647;
+
+    width:5px;
+
+    height:5px;
+
+    margin:
+        -2.5px 0 0 -2.5px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    box-shadow:
+
+        0 0 8px
+        rgba(255,255,255,.5),
+
+        0 0 16px
+        rgba(118,90,255,.65);
+}
+
+
+.sx6-ring{
+
+    z-index:2147483646;
+
+    width:31px;
+
+    height:31px;
+
+    margin:
+        -15.5px 0 0 -15.5px;
+
+    border-radius:50%;
+
+    border:
+
+        1px solid
+        rgba(145,119,255,.5);
+
+    transition:
+
+        width .18s ease,
+        height .18s ease,
+        margin .18s ease;
+}
+
+
+.sx6-label{
+
+    z-index:2147483647;
+
+    padding:
+        7px 10px;
+
+    border-radius:999px;
+
+    color:#fff;
+
+    background:
+        rgba(10,8,24,.82);
+
+    border:
+
+        1px solid
+        rgba(129,104,255,.23);
+
+    backdrop-filter:
+        blur(10px);
+
+    font-size:6px;
+
+    font-weight:750;
+
+    letter-spacing:.16em;
+
+    white-space:nowrap;
+}
+
+
+html.sx6-cursor-visible
+.sx6-dot,
+
+html.sx6-cursor-visible
+.sx6-ring{
+
+    opacity:1;
+}
+
+
+html.sx6-cursor-special
+.sx6-ring{
+
+    width:43px;
+
+    height:43px;
+
+    margin:
+        -21.5px 0 0 -21.5px;
+}
+
+
+html.sx6-cursor-special
+.sx6-label{
+
+    opacity:1;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media(max-width:1024px){
+
+    .sx6-content{
+
+        width:96vw;
+
+        padding-left:24px;
+
+        padding-right:24px;
+    }
+
+
+    .sx6-title{
+
+        font-size:
+            clamp(55px,9.4vw,92px);
+    }
+
+
+    .sx6-copy{
+
+        max-width:610px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:767px){
+
+    .sx6{
+
+        height:
+            calc(100svh - 0px);
+
+        min-height:
+            640px;
+    }
+
+
+    .sx6-content{
+
+        width:100%;
+
+        padding:
+
+            105px
+            18px
+            76px;
+
+        justify-content:center;
+    }
+
+
+    .sx6-kicker{
+
+        max-width:300px;
+
+        gap:5px;
+
+        margin:
+            0 auto 20px;
+
+        font-size:6px;
+
+        line-height:1.6;
+
+        letter-spacing:.12em;
+    }
+
+
+    .sx6-title{
+
+        font-size:
+            clamp(39px,12.6vw,57px);
+
+        line-height:.91;
+
+        letter-spacing:-.052em;
+    }
+
+
+    .sx6-l2{
+
+        font-size:.84em;
+    }
+
+
+    .sx6-copy{
+
+        width:min(360px,96%);
+
+        margin-top:20px;
+
+        font-size:12px;
+
+        line-height:1.58;
+    }
+
+
+    .sx6-actions{
+
+        width:100%;
+
+        flex-direction:column;
+
+        gap:9px;
+
+        margin-top:22px;
+    }
+
+
+    .sx6-primary,
+    .sx6-showreel{
+
+        width:min(265px,100%);
+
+        min-height:49px;
+    }
+
+
+    .sx6-primary{
+
+        font-size:9px;
+    }
+
+
+    .sx6-showreel{
+
+        justify-content:flex-start;
+
+        font-size:9px;
+    }
+
+
+    .sx6-showreel b{
+
+        width:36px;
+
+        height:36px;
+
+        flex-basis:36px;
+    }
+
+
+    .sx6-showreel i{
+
+        margin-left:auto;
+    }
+
+
+    .sx6-status{
+
+        display:none;
+    }
+
+
+    .sx6-bottom{
+
+        left:18px;
+
+        right:18px;
+
+        bottom:14px;
+
+        justify-content:center;
+    }
+
+
+    .sx6-scroll{
+
+        font-size:5.8px;
+    }
+
+
+    .sx6-pointer-glow{
+
+        display:none;
+    }
+
+
+    .sx6-ghost{
+
+        opacity:.45;
+    }
+
+
+    .sx6-ghost span:first-child{
+
+        font-size:
+            clamp(110px,39vw,170px);
+
+        top:17%;
+    }
+
+
+    .sx6-ghost span:last-child{
+
+        font-size:
+            clamp(105px,38vw,165px);
+
+        bottom:9%;
+    }
+
+
+    .sx6-handoff{
+
+        display:none;
+    }
+
+
+    .sx6-dot,
+    .sx6-ring,
+    .sx6-label{
+
+        display:none!important;
+    }
+
+}
+
+
+/* VERY SMALL */
+
+@media(max-width:390px){
+
+    .sx6-content{
+
+        padding-top:96px;
+
+        padding-bottom:68px;
+    }
+
+
+    .sx6-title{
+
+        font-size:
+            clamp(36px,12vw,47px);
+    }
+
+
+    .sx6-copy{
+
+        font-size:11.5px;
+    }
+
+
+    .sx6-primary,
+    .sx6-showreel{
+
+        max-width:245px;
+    }
+
+}
+
+
+/* =========================================================
+   KEYFRAMES
+========================================================= */
+
+@keyframes sx6Gradient{
+
+    from{
+        background-position:0 50%;
+    }
+
+    to{
+        background-position:100% 50%;
+    }
+
+}
+
+
+@keyframes sx6Button{
+
+    0%,
+    100%{
+        background-position:0 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+}
+
+
+@keyframes sx6Pulse{
+
+    0%,
+    100%{
+        opacity:.35;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+}
+
+
+@keyframes sx6Scroll{
+
+    0%{
+        left:-45%;
+    }
+
+    75%,
+    100%{
+        left:120%;
+    }
+
+}
+
+
+@media(prefers-reduced-motion:reduce){
+
+    .sx6 *,
+    .sx6 *::before,
+    .sx6 *::after{
+
+        animation-duration:
+            .01ms!important;
+
+        animation-iteration-count:
+            1!important;
+    }
+
+}
+

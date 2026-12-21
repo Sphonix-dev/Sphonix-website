@@ -1,0 +1,1558 @@
+
+
+/* =========================================================
+   01 — FOUNDATION
+========================================================= */
+
+.sxg11x{
+
+    --blue:#4384ff;
+    --violet:#785cff;
+    --pink:#db55db;
+    --coral:#ff6b86;
+
+    position:relative;
+
+    z-index:15;
+
+    width:100%;
+
+    /*
+        Longer than V11.
+
+        Gives each stage transition enough physical
+        scroll distance to actually be visible.
+    */
+
+    height:390vh;
+
+    background:#020207;
+
+    color:#f8f8fa;
+
+    isolation:isolate;
+
+    font-family:
+        Inter,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+}
+
+
+.sxg11x *,
+.sxg11x *::before,
+.sxg11x *::after{
+
+    box-sizing:border-box;
+}
+
+
+/* =========================================================
+   02 — STICKY STAGE
+========================================================= */
+
+.sxg11x-stage{
+
+    position:sticky;
+
+    top:0;
+
+    width:100%;
+
+    height:100svh;
+
+    min-height:680px;
+
+    overflow:hidden;
+
+    background:#020207;
+}
+
+
+/* =========================================================
+   03 — CANVAS
+========================================================= */
+
+.sxg11x-canvas{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:5;
+
+    display:block;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+}
+
+
+/* =========================================================
+   04 — ATMOSPHERE
+========================================================= */
+
+.sxg11x-fx{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:4;
+
+    pointer-events:none;
+}
+
+
+.sxg11x-ambient{
+
+    position:absolute;
+
+    left:52%;
+
+    top:51%;
+
+    width:min(1040px,78vw);
+
+    aspect-ratio:1;
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(107,82,255,.072),
+            rgba(77,55,180,.024) 44%,
+            transparent 70%
+        );
+
+    filter:blur(68px);
+}
+
+
+.sxg11x-vignette{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            transparent 25%,
+            rgba(2,2,7,.035) 53%,
+            rgba(2,2,7,.48) 87%,
+            #020207 100%
+        ),
+
+        linear-gradient(
+            180deg,
+            rgba(2,2,7,.42),
+            transparent 24%,
+            transparent 73%,
+            rgba(2,2,7,.62)
+        );
+}
+
+
+.sxg11x-pointer-glow{
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:520px;
+
+    height:520px;
+
+    margin:
+        -260px 0 0 -260px;
+
+    border-radius:50%;
+
+    opacity:0;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(67,132,255,.10),
+            rgba(120,92,255,.055) 31%,
+            rgba(219,85,219,.023) 51%,
+            transparent 72%
+        );
+
+    filter:blur(55px);
+
+    mix-blend-mode:screen;
+
+    will-change:transform;
+
+    transition:
+        opacity .30s ease;
+}
+
+
+.sxg11x.pointer-active
+.sxg11x-pointer-glow{
+
+    opacity:1;
+}
+
+
+/* =========================================================
+   05 — TOP UI
+========================================================= */
+
+.sxg11x-top{
+
+    position:absolute;
+
+    z-index:50;
+
+    top:
+        clamp(104px,11.5vh,136px);
+
+    left:
+        clamp(30px,4vw,64px);
+
+    right:
+        clamp(30px,4vw,64px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    pointer-events:none;
+}
+
+
+.sxg11x-index{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:
+        rgba(255,255,255,.25);
+
+    font-size:7px;
+
+    font-weight:650;
+
+    letter-spacing:.19em;
+}
+
+
+.sxg11x-index > i{
+
+    width:5px;
+
+    height:5px;
+
+    flex:0 0 5px;
+
+    border-radius:50%;
+
+    background:#826dff;
+
+    box-shadow:
+
+        0 0 12px
+        rgba(130,109,255,.80);
+}
+
+
+.sxg11x-counter{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    color:
+        rgba(255,255,255,.16);
+
+    font-size:8px;
+
+    letter-spacing:.14em;
+}
+
+
+.sxg11x-counter i{
+
+    font-style:normal;
+}
+
+
+.sxg11x-current{
+
+    color:
+        rgba(255,255,255,.74);
+
+    font-weight:650;
+}
+
+
+/* =========================================================
+   06 — SCENES
+========================================================= */
+
+.sxg11x-scene{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:20;
+
+    display:flex;
+
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    will-change:opacity;
+}
+
+
+/*
+   No empty first frame.
+*/
+
+.sxg11x-scene-0{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+
+/* =========================================================
+   07 — COPY POSITION
+========================================================= */
+
+.sxg11x-copy{
+
+    position:relative;
+
+    z-index:35;
+
+    overflow:visible;
+}
+
+
+.sxg11x-copy-center{
+
+    width:min(1030px,83vw);
+
+    margin:auto;
+
+    text-align:center;
+}
+
+
+.sxg11x-copy-left{
+
+    width:min(670px,45vw);
+
+    margin-left:
+        clamp(175px,15vw,288px);
+
+    margin-right:auto;
+
+    text-align:left;
+}
+
+
+.sxg11x-copy-right{
+
+    width:min(670px,45vw);
+
+    margin-left:auto;
+
+    margin-right:
+        clamp(80px,7.5vw,145px);
+
+    text-align:right;
+}
+
+
+/* =========================================================
+   08 — EYEBROW
+========================================================= */
+
+.sxg11x-eyebrow{
+
+    display:block;
+
+    margin-bottom:
+        clamp(19px,2.2vh,25px);
+
+    color:
+        rgba(154,129,255,.73);
+
+    font-size:
+        clamp(6px,.48vw,8px);
+
+    line-height:1;
+
+    font-weight:700;
+
+    letter-spacing:.21em;
+
+    will-change:
+        opacity,
+        transform,
+        filter,
+        letter-spacing;
+}
+
+
+/* =========================================================
+   09 — HEADING
+========================================================= */
+
+.sxg11x-heading{
+
+    margin:0;
+
+    padding:0;
+
+    width:max-content;
+
+    max-width:none;
+
+    overflow:visible;
+
+    color:#f8f8fa;
+
+    font-size:
+        clamp(62px,7vw,134px);
+
+    line-height:.84;
+
+    letter-spacing:-.068em;
+
+    font-weight:800;
+
+    text-transform:uppercase;
+}
+
+
+.sxg11x-copy-center
+.sxg11x-heading{
+
+    margin-inline:auto;
+}
+
+
+.sxg11x-copy-right
+.sxg11x-heading{
+
+    margin-left:auto;
+}
+
+
+.sxg11x-heading-chaos{
+
+    font-size:
+        clamp(59px,6.65vw,126px);
+}
+
+
+.sxg11x-heading-automate{
+
+    font-size:
+        clamp(57px,6.1vw,116px);
+}
+
+
+.sxg11x-heading-scale{
+
+    font-size:
+        clamp(72px,8vw,150px);
+}
+
+
+/* =========================================================
+   10 — MASK
+========================================================= */
+
+.sxg11x-heading-mask{
+
+    display:block;
+
+    width:max-content;
+
+    max-width:none;
+
+    overflow:hidden;
+
+    padding:
+        .14em .07em
+        .14em .04em;
+
+    margin:
+        -.14em -.07em
+        -.14em -.04em;
+}
+
+
+.sxg11x-copy-center
+.sxg11x-heading-mask{
+
+    margin-left:auto;
+
+    margin-right:auto;
+}
+
+
+.sxg11x-copy-right
+.sxg11x-heading-mask{
+
+    margin-left:auto;
+}
+
+
+/* =========================================================
+   11 — CONTINUOUS WORD
+========================================================= */
+
+.sxg11x-word{
+
+    --split:46%;
+    --g1:#4384ff;
+    --g2:#785cff;
+    --g3:#db55db;
+
+    display:block;
+
+    width:max-content;
+
+    white-space:nowrap;
+
+    color:transparent;
+
+    -webkit-text-fill-color:transparent;
+
+    background-image:
+
+        linear-gradient(
+            90deg,
+
+            #f8f8fa 0%,
+
+            #f8f8fa
+            calc(var(--split) - 2%),
+
+            var(--g1)
+            calc(var(--split) + 2%),
+
+            var(--g2) 74%,
+
+            var(--g3) 100%
+        );
+
+    background-repeat:no-repeat;
+
+    background-size:100% 100%;
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+
+    transform-origin:
+        50% 50%;
+
+    will-change:
+        opacity,
+        transform,
+        filter,
+        letter-spacing;
+}
+
+
+/* =========================================================
+   12 — CHAOS SECOND LINE
+========================================================= */
+
+.sxg11x-heading-mask-second{
+
+    margin-top:.08em;
+}
+
+
+.sxg11x-second-line{
+
+    display:block;
+
+    width:max-content;
+
+    white-space:nowrap;
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxg11x-white{
+
+    color:#f8f8fa;
+}
+
+
+.sxg11x-gradient{
+
+    color:transparent;
+
+    -webkit-text-fill-color:transparent;
+
+    background:
+
+        linear-gradient(
+            100deg,
+            #785cff,
+            #b557ef 48%,
+            #ff6b86
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+}
+
+
+/* =========================================================
+   13 — BODY
+========================================================= */
+
+.sxg11x-body{
+
+    width:min(570px,93%);
+
+    margin:
+        clamp(29px,3.2vh,38px)
+        auto 0;
+
+    color:
+        rgba(225,227,239,.60);
+
+    font-size:
+        clamp(13px,.90vw,15px);
+
+    line-height:1.76;
+
+    font-weight:400;
+
+    text-wrap:balance;
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxg11x-copy-left
+.sxg11x-body{
+
+    margin-left:0;
+}
+
+
+.sxg11x-copy-right
+.sxg11x-body{
+
+    margin-left:auto;
+
+    margin-right:0;
+}
+
+
+/* =========================================================
+   14 — META
+========================================================= */
+
+.sxg11x-meta{
+
+    display:flex;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:
+        clamp(20px,2.3vh,27px);
+
+    color:
+        rgba(255,255,255,.27);
+
+    font-size:6px;
+
+    font-weight:650;
+
+    letter-spacing:.17em;
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxg11x-meta-right{
+
+    justify-content:flex-end;
+}
+
+
+.sxg11x-meta i{
+
+    width:3px;
+
+    height:3px;
+
+    border-radius:50%;
+
+    background:
+        rgba(132,105,255,.65);
+}
+
+
+.sxg11x-meta b{
+
+    color:
+        rgba(143,111,255,.70);
+
+    font-size:8px;
+
+    font-weight:400;
+}
+
+
+/* =========================================================
+   15 — FINAL
+========================================================= */
+
+.sxg11x-final{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:9px;
+
+    margin-top:
+        clamp(24px,2.8vh,31px);
+
+    color:
+        rgba(255,255,255,.34);
+
+    font-size:7px;
+
+    font-weight:650;
+
+    letter-spacing:.19em;
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxg11x-final strong{
+
+    color:#ec60c3;
+
+    font-size:inherit;
+
+    font-weight:650;
+}
+
+
+/* =========================================================
+   16 — LOGOS
+========================================================= */
+
+.sxg11x-logos{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:19;
+
+    pointer-events:none;
+}
+
+
+/*
+   CONVERT ecosystem above canvas,
+   still below the copy.
+
+   Prevents WooCommerce visually disappearing
+   around left navigation / particle layers.
+*/
+
+.sxg11x-scene-2
+.sxg11x-logos{
+
+    z-index:24;
+}
+
+
+.sxg11x-logo{
+
+    position:absolute;
+
+    left:var(--lx);
+
+    top:var(--ly);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    opacity:0;
+
+    transform:
+        translate(-50%,-50%)
+        scale(.90);
+
+    filter:blur(2px);
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxg11x-logo::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:35%;
+
+    width:
+        calc(var(--size,40px) * 2.25);
+
+    height:
+        calc(var(--size,40px) * 2.25);
+
+    transform:
+        translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(118,90,255,.10),
+            transparent 69%
+        );
+
+    filter:blur(9px);
+}
+
+
+.sxg11x-logo-mark{
+
+    position:relative;
+
+    z-index:2;
+
+    display:block;
+
+    width:var(--size,40px);
+
+    height:var(--size,40px);
+
+    background:
+        var(--brand,#fff);
+
+    -webkit-mask:
+        var(--icon)
+        center /
+        contain
+        no-repeat;
+
+    mask:
+        var(--icon)
+        center /
+        contain
+        no-repeat;
+
+    filter:
+
+        drop-shadow(
+            0 0 8px
+            rgba(118,90,255,.12)
+        );
+}
+
+
+.sxg11x-logo-name{
+
+    position:relative;
+
+    z-index:2;
+
+    color:
+        rgba(255,255,255,.30);
+
+    font-size:5.3px;
+
+    line-height:1;
+
+    font-weight:650;
+
+    letter-spacing:.15em;
+
+    white-space:nowrap;
+}
+
+
+/* =========================================================
+   17 — SIDE NAV
+========================================================= */
+
+.sxg11x-nav{
+
+    position:absolute;
+
+    z-index:48;
+
+    left:
+        clamp(30px,4vw,64px);
+
+    top:50%;
+
+    transform:
+        translateY(-50%);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+}
+
+
+.sxg11x-nav button{
+
+    appearance:none;
+
+    border:0;
+
+    outline:0;
+
+    padding:0;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:
+        rgba(255,255,255,.13);
+
+    background:transparent;
+
+    font-family:inherit;
+
+    font-size:6px;
+
+    font-weight:650;
+
+    letter-spacing:.15em;
+
+    cursor:pointer;
+
+    transition:
+        color .3s ease,
+        transform .3s ease;
+}
+
+
+.sxg11x-nav button > i{
+
+    width:13px;
+
+    height:1px;
+
+    background:
+        rgba(255,255,255,.085);
+
+    transition:
+        width .35s cubic-bezier(.22,1,.36,1),
+        background .3s ease;
+}
+
+
+.sxg11x-nav button.is-active{
+
+    color:
+        rgba(255,255,255,.75);
+
+    transform:
+        translateX(6px);
+}
+
+
+.sxg11x-nav button.is-active > i{
+
+    width:31px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #4384ff,
+            #785cff,
+            #db55db
+        );
+}
+
+
+/* =========================================================
+   18 — BOTTOM
+========================================================= */
+
+.sxg11x-bottom{
+
+    position:absolute;
+
+    z-index:48;
+
+    left:
+        clamp(30px,4vw,64px);
+
+    right:
+        clamp(30px,4vw,64px);
+
+    bottom:
+        clamp(25px,3.4vh,39px);
+
+    pointer-events:none;
+}
+
+
+.sxg11x-progress{
+
+    width:100%;
+
+    height:1px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.045);
+}
+
+
+.sxg11x-progress > span{
+
+    display:block;
+
+    width:0;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            #4384ff,
+            #785cff,
+            #db55db,
+            #ff6b86
+        );
+
+    box-shadow:
+
+        0 0 12px
+        rgba(120,92,255,.22);
+}
+
+
+.sxg11x-progress-copy{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-top:10px;
+
+    color:
+        rgba(255,255,255,.12);
+
+    font-size:5.8px;
+
+    font-weight:650;
+
+    letter-spacing:.17em;
+}
+
+
+/* =========================================================
+   19 — TABLET
+========================================================= */
+
+@media(max-width:1100px){
+
+    .sxg11x-copy-left{
+
+        width:59vw;
+
+        margin-left:145px;
+    }
+
+
+    .sxg11x-copy-right{
+
+        width:59vw;
+
+        margin-right:42px;
+    }
+
+
+    .sxg11x-heading{
+
+        font-size:
+            clamp(52px,7vw,88px);
+    }
+
+
+    .sxg11x-heading-chaos{
+
+        font-size:
+            clamp(49px,6.6vw,82px);
+    }
+
+
+    .sxg11x-heading-automate{
+
+        font-size:
+            clamp(47px,6vw,76px);
+    }
+
+
+    .sxg11x-heading-scale{
+
+        font-size:
+            clamp(62px,8vw,102px);
+    }
+
+}
+
+
+/* =========================================================
+   20 — MOBILE
+========================================================= */
+
+@media(max-width:767px){
+
+    .sxg11x{
+
+        height:auto;
+
+        padding:
+            95px 17px
+            72px;
+
+        overflow:hidden;
+    }
+
+
+    .sxg11x-stage{
+
+        position:relative;
+
+        top:auto;
+
+        height:auto;
+
+        min-height:0;
+
+        overflow:visible;
+    }
+
+
+    .sxg11x-canvas{
+
+        position:absolute;
+
+        top:60px;
+
+        height:430px;
+    }
+
+
+    .sxg11x-fx{
+
+        height:500px;
+    }
+
+
+    .sxg11x-top{
+
+        position:relative;
+
+        top:auto;
+
+        left:auto;
+
+        right:auto;
+
+        margin-bottom:58px;
+    }
+
+
+    .sxg11x-index{
+
+        margin:auto;
+
+        font-size:5.7px;
+    }
+
+
+    .sxg11x-counter,
+    .sxg11x-nav,
+    .sxg11x-bottom,
+    .sxg11x-pointer-glow{
+
+        display:none;
+    }
+
+
+    .sxg11x-scene{
+
+        position:relative;
+
+        inset:auto;
+
+        display:flex;
+
+        flex-direction:column;
+
+        opacity:1!important;
+
+        pointer-events:auto!important;
+
+        margin-bottom:105px;
+    }
+
+
+    .sxg11x-copy{
+
+        order:1;
+    }
+
+
+    .sxg11x-logos{
+
+        order:2;
+    }
+
+
+    .sxg11x-scene-0{
+
+        min-height:390px;
+
+        justify-content:center;
+    }
+
+
+    .sxg11x-copy,
+    .sxg11x-copy-center,
+    .sxg11x-copy-left,
+    .sxg11x-copy-right{
+
+        width:100%;
+
+        max-width:100%;
+
+        margin:0 auto;
+
+        text-align:center;
+    }
+
+
+    .sxg11x-heading,
+    .sxg11x-heading-chaos,
+    .sxg11x-heading-automate,
+    .sxg11x-heading-scale{
+
+        width:100%;
+
+        max-width:100%;
+
+        margin-inline:auto;
+
+        font-size:
+            clamp(39px,11.5vw,54px);
+
+        line-height:.91;
+
+        letter-spacing:-.05em;
+    }
+
+
+    .sxg11x-heading-mask{
+
+        width:100%;
+
+        margin-inline:auto;
+    }
+
+
+    .sxg11x-word{
+
+        width:max-content;
+
+        max-width:100%;
+
+        margin-inline:auto;
+
+        white-space:nowrap;
+    }
+
+
+    .sxg11x-second-line{
+
+        width:100%;
+
+        white-space:normal;
+    }
+
+
+    .sxg11x-body{
+
+        width:min(350px,95%);
+
+        margin:
+            18px auto 0;
+
+        font-size:11.7px;
+
+        line-height:1.62;
+    }
+
+
+    .sxg11x-meta,
+    .sxg11x-meta-right{
+
+        justify-content:center;
+    }
+
+
+    .sxg11x-final{
+
+        flex-direction:column;
+
+        gap:5px;
+    }
+
+
+    .sxg11x-logos{
+
+        position:relative;
+
+        inset:auto;
+
+        display:flex;
+
+        align-items:center;
+
+        justify-content:center;
+
+        flex-wrap:wrap;
+
+        gap:
+            24px 30px;
+
+        width:min(390px,100%);
+
+        margin:
+            32px auto 0;
+    }
+
+
+    .sxg11x-logo{
+
+        position:relative;
+
+        left:auto!important;
+
+        top:auto!important;
+
+        width:64px;
+
+        opacity:.65!important;
+
+        transform:none!important;
+
+        filter:none!important;
+    }
+
+
+    .sxg11x-scene-0
+    .sxg11x-logo{
+
+        opacity:.30!important;
+    }
+
+
+    .sxg11x-logo-mark{
+
+        width:
+            min(var(--size,40px),38px);
+
+        height:
+            min(var(--size,40px),38px);
+    }
+
+
+    .sxg11x-logo-name{
+
+        font-size:4.8px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .sxg11x *,
+    .sxg11x *::before,
+    .sxg11x *::after{
+
+        animation:none!important;
+
+        transition:none!important;
+    }
+
+}
+
+
+/* Growth chapter */
+#growth-system .sxg11x-heading{font-family:InterDisplay,Arial,sans-serif;font-weight:900;letter-spacing:-.042em;line-height:.96}
+#growth-system .sxg11x-body{color:#d5d5e7;font-size:clamp(16px,1.32vw,21px);line-height:1.55;text-shadow:0 1px 9px #020207;max-width:100%}
+#growth-system .sxg11x-copy-center .sxg11x-body{width:min(570px,95%);margin-inline:auto}
+#growth-system :is(.sxg11x-index,.sxg11x-counter,.sxg11x-meta,.sxg11x-progress-copy,.sxg11x-final){font-size:11px;color:#b2b2cd}
+#growth-system .sxg11x-eyebrow{font-size:11px;color:#c3b3ff;line-height:1.4}
+#growth-system .sxg11x-logo-name{font-size:10px}
+#growth-system .sxg11x-stage{background:radial-gradient(ellipse at 50% 48%,#100e27,#03030a 66%,#020207)}
+#growth-system .sxg11x-word{
+ background-image:linear-gradient(107deg,#fcfcff 5%,#e4ebff 24%,#91caff 44%,#988aff 65%,#c591ff 82%,#ffafe2 100%);
+}
+#growth-system .sxg11x-gradient{
+ background-image:linear-gradient(105deg,#8acfff 1%,#988cff 35%,#cc93ff 64%,#ffa7dc 94%);
+}
+#growth-system .sxg11x-white{color:#f1f3ff}
+#growth-system .sxg11x-heading{text-rendering:optimizeLegibility;font-kerning:normal}
+#growth-system .sxg11x-nav button:before{color:#baadff}
+#growth-system .sxg11x-nav{gap:0;counter-reset:step;left:3vw}
+#growth-system .sxg11x-nav button{counter-increment:step;font-size:11px;min-height:44px;color:#aaaac2;letter-spacing:.07em;gap:7px}
+#growth-system .sxg11x-nav button:before{content:'0' counter(step);font:11px monospace;color:#a991ff}
+#growth-system .sxg11x-nav button i{width:13px;background:#655f86}
+#growth-system .sxg11x-nav button:is(:hover,.is-active,:focus-visible){color:white}
+#growth-system .sxg11x-nav button.is-active i{background:#bc95ff;box-shadow:0 0 10px #885fff}
+#growth-system .sxg11x-nav button:focus-visible{outline:2px solid #ac94ff;outline-offset:3px}
+@media(min-width:768px){
+ #growth-system .sxg11x-stage{min-height:0}
+ #growth-system .sxg11x-scene{padding-top:55px}
+ #growth-system .sxg11x-copy-left{margin-left:max(158px,16vw)}
+ #growth-system .sxg11x-heading-chaos{font-size:min(6.35vw,11vh,122px)}
+ #growth-system .sxg11x-body{width:min(460px,100%)}
+}
+@media(max-width:767px){
+ #growth-system .sxg11x-heading{font-size:min(11vw,56px)}
+ #growth-system .sxg11x-heading-chaos{font-size:9vw}
+ #growth-system .sxg11x-eyebrow{font-size:10px;letter-spacing:.08em!important}
+ #growth-system .sxg11x-meta{font-size:10px;flex-wrap:wrap}
+ #growth-system .sxg11x-scene{margin-bottom:60px}
+ #growth-system .sxg11x-logos{gap:18px;flex-wrap:wrap}
+ #growth-system .sxg11x-scene:not(:first-of-type){padding-top:55px;border-top:1px solid #9881ff38}
+}
+
+@media(max-width:767px){
+ #growth-system .sxg11x-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 8px}
+ #growth-system .sxg11x-logo{width:100%;opacity:.9!important}
+ #growth-system .sxg11x-logo-name{letter-spacing:.05em;white-space:normal;color:#cccbe3}
+}
+@media(min-width:768px){#growth-system .sxg11x-top{top:max(112px,14vh)}}
+
+/* Keep one focal point and a single row of controls. */
+#growth-system :is(.sxg11x-counter,.sxg11x-progress-copy,.sxg11x-meta,.sxg11x-final,.sxg11x-scene-0 .sxg11x-logos,.sxg11x-scene-4 .sxg11x-logos,.sxg11x-copy-center .sxg11x-eyebrow){display:none!important}
+#growth-system .sxg11x-canvas{mask-image:radial-gradient(ellipse 43% 42% at center,#0001 8%,#0003 43%,#000 94%)}
+#growth-system .sxg11x-copy-center .sxg11x-body{width:min(475px,94%);margin-top:26px}
+#growth-system .sxg11x-heading-mask-second{margin-top:0}
+#growth-system .sxg11x-body{color:#d2d5e8}
+#growth-system .sxg11x-word{letter-spacing:-.04em!important}
+#growth-system .sxg11x-logo-name{display:none}
+@media(min-width:768px){
+ #growth-system .sxg11x-top{justify-content:center;top:16%}
+ #growth-system .sxg11x-scene{padding-top:3vh}
+ #growth-system .sxg11x-nav{top:auto;bottom:7%;left:50%;transform:translateX(-50%);flex-direction:row;gap:clamp(24px,4vw,72px)}
+ #growth-system .sxg11x-nav button{transform:none;position:relative;gap:9px;font-weight:600;letter-spacing:.09em}
+ #growth-system .sxg11x-nav button i{position:absolute;bottom:0;width:100%;height:2px;background:transparent;transition:background .25s}
+ #growth-system .sxg11x-nav button.is-active i{background:linear-gradient(90deg,#518cff,#c97aff);box-shadow:none}
+ #growth-system .sxg11x-bottom{bottom:0;left:0;right:0;width:100%}
+ #growth-system .sxg11x-copy-left{margin-left:11vw}
+ #growth-system .sxg11x-copy-right{margin-right:11vw}
+ #growth-system .sxg11x-index{font-size:10px;letter-spacing:.21em}
+}
+@media(max-width:767px){
+ #growth-system .sxg11x-logos{display:flex;gap:24px;margin-top:24px}
+ #growth-system .sxg11x-logo{width:32px}
+ #growth-system .sxg11x-logo-mark{width:28px;height:28px}
+ #growth-system .sxg11x-top{margin-bottom:0}
+ #growth-system .sxg11x-scene-0{min-height:340px;margin-bottom:16px}
+ #growth-system .sxg11x-canvas{top:0;opacity:.65}
+}
+
+@media(min-width:768px){#growth-system{scroll-margin-top:-100px} #growth-system .sxg11x-nav{bottom:9%}}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g1" x1="15" y1="40" x2="113" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a259f6"/>
+      <stop offset=".54" stop-color="#2157f6"/>
+      <stop offset="1" stop-color="#6ee1ff"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="15" y1="88" x2="113" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#a259f6"/>
+      <stop offset=".54" stop-color="#2157f6"/>
+      <stop offset="1" stop-color="#6ee1ff"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="15" y1="64" x2="113" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e7b3ff"/>
+      <stop offset=".52" stop-color="#fe69ff"/>
+      <stop offset="1" stop-color="#fccb87"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#020207"/>
+  <g transform="translate(12 -16)">
+    <path fill="url(#g1)" d="M70.31,57.58L3.15,85.52v-31.19L100.96,13.64c0,18.98-12,36.18-30.64,43.94Z"/>
+    <path fill="url(#g2)" d="M33.8,103.96l67.16-27.94v31.19L3.15,147.9c0-18.98,12-36.18,30.64-43.94Z"/>
+    <polygon fill="url(#g3)" points="100.96 105.86 3.15 85.52 3.15 54.32 100.96 74.67 100.96 105.86"/>
+  </g>
+</svg>

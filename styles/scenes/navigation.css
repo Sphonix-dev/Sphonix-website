@@ -1,0 +1,20 @@
+
+html,body{background:#020207;color:#f5f6fa}body.sphonix-site{margin:0}.sx-cinema-nav{position:fixed;inset:0 0 auto;z-index:99990;display:flex;align-items:center;justify-content:space-between;gap:28px;padding:17px clamp(20px,4vw,64px);min-height:82px;background:linear-gradient(#020207f2,#020207b8);backdrop-filter:blur(15px);border-bottom:1px solid #ffffff0c;font:600 12px/1.5 Arial,sans-serif}body.admin-bar .sx-cinema-nav{top:32px}.sx-cinema-nav img{width:170px;height:auto;display:block}.sx-cinema-nav a{color:#e8e8f0;text-decoration:none}.sx-cinema-links{display:flex;gap:27px}.sx-cinema-nav a:hover{color:#b99aff}.sx-cinema-cta{padding:13px 21px;border:1px solid #765aff85;border-radius:99px}.sx-cinema-mobile{display:none}.sx-cinema-mobile summary{list-style:none;cursor:pointer;padding:12px 16px;border:1px solid #ffffff30;border-radius:24px;min-height:44px;color:#eee}.sx-cinema-mobile summary::-webkit-details-marker{display:none}.sx-cinema-mobile div{position:absolute;inset:78px 18px auto;display:grid;background:#0a0914;border:1px solid #ffffff24;border-radius:18px;padding:16px}.sx-cinema-mobile a{padding:13px;font-size:16px}.sx-cinema-nav :focus-visible,#sx-enquiry :focus-visible{outline:2px solid #bda9ff;outline-offset:5px}
+#sx-enquiry{background:#020207;color:#f5f6fa;padding:80px clamp(20px,5vw,80px);scroll-margin-top:100px}
+#sx-enquiry .elementor-widget-form{width:100%;max-width:1040px;margin:auto}
+#sx-enquiry .elementor-form{background:#0b0b17;border:1px solid #ffffff20;border-radius:24px;padding:clamp(22px,4vw,48px)}
+#sx-enquiry .elementor-field-label{color:#eee;font:500 14px/1.6 Arial,sans-serif;padding-bottom:10px}
+#sx-enquiry .elementor-field-group{margin-bottom:20px}
+#sx-enquiry .elementor-field:not([type=checkbox]):not([type=radio]){background:#141421;border:1px solid #45455d;color:#f5f6fa;font-size:16px;padding:14px;border-radius:9px;min-height:50px}
+#sx-enquiry textarea.elementor-field{min-height:130px!important}
+#sx-enquiry .elementor-field::placeholder{color:#a5a5b8}
+#sx-enquiry .elementor-field-option{color:#b7b6ca;font:13px/1.8 Arial,sans-serif}
+#sx-enquiry button[type=submit]{background:#6244cf;border:1px solid #ad91ff;border-radius:99px;padding:17px 28px;min-height:54px;color:#fff}
+#sx-enquiry button[type=submit]:hover{background:#7957e5}
+#sx-enquiry .elementor-message{color:#ddd;font-size:16px;line-height:1.7}
+.sx-enquiry-heading{width:100%;max-width:900px;margin:0 auto 32px!important;color:#eee;font:700 clamp(34px,5vw,60px)/1.05 Arial,sans-serif;letter-spacing:-.04em}
+.sx-enquiry-note{max-width:900px;width:100%;margin:0 auto 25px!important;color:#aaa9bf;font:15px/1.8 Arial,sans-serif}
+.sxf12c-brand-logo{width:191px;height:auto;display:block}
+@media(max-width:900px){.sx-cinema-links,.sx-cinema-cta{display:none}.sx-cinema-mobile{display:block}.sx-cinema-nav img{width:153px}}
+@media(max-width:782px){body.admin-bar .sx-cinema-nav{top:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.sx6-line,.sx6-kicker,.sx6-support,.sx6-bottom{opacity:1!important;transform:none!important}.sx6-webgl{display:none}}

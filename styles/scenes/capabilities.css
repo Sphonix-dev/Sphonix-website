@@ -1,0 +1,2722 @@
+
+
+/* =========================================================
+   FOUNDATION
+========================================================= */
+
+.sxv42{
+
+    --blue:#397cff;
+    --violet:#765aff;
+    --pink:#ca4cff;
+    --coral:#ff697f;
+
+    position:relative;
+
+    width:100%;
+
+    height:240vh;
+
+    background:#020207;
+
+    color:#f7f7fa;
+
+    isolation:isolate;
+
+    font-family:
+        Inter,
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+}
+
+
+.sxv42 *,
+.sxv42 *::before,
+.sxv42 *::after{
+
+    box-sizing:border-box;
+}
+
+
+/* =========================================================
+   STAGE
+========================================================= */
+
+.sxv42-stage{
+
+    position:sticky;
+
+    top:0;
+
+    width:100%;
+
+    height:100svh;
+
+    min-height:700px;
+
+    overflow:hidden;
+
+    background:#020207;
+}
+
+
+/* =========================================================
+   WORLD
+========================================================= */
+
+.sxv42-world{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:0;
+
+    overflow:hidden;
+
+    pointer-events:none;
+}
+
+
+.sxv42-base{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+            circle at 76% 44%,
+            rgba(118,90,255,.105),
+            transparent 33%
+        ),
+
+        radial-gradient(
+            circle at 15% 76%,
+            rgba(57,124,255,.052),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 82% 83%,
+            rgba(202,76,255,.035),
+            transparent 28%
+        ),
+
+        linear-gradient(
+            128deg,
+            #020207 0%,
+            #04050c 40%,
+            #070812 67%,
+            #020207 100%
+        );
+}
+
+
+.sxv42-grid{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.22;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.027) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.027) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        64px 64px;
+
+    mask-image:
+
+        radial-gradient(
+            ellipse at center,
+            black 18%,
+            transparent 80%
+        );
+}
+
+
+.sxv42-glow{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(110px);
+}
+
+
+.sxv42-glow-a{
+
+    width:46vw;
+
+    height:46vw;
+
+    right:-18vw;
+
+    top:-20vw;
+
+    background:
+        rgba(118,90,255,.095);
+}
+
+
+.sxv42-glow-b{
+
+    width:38vw;
+
+    height:38vw;
+
+    left:-18vw;
+
+    bottom:-21vw;
+
+    background:
+        rgba(57,124,255,.055);
+}
+
+
+.sxv42-glow-c{
+
+    width:30vw;
+
+    height:30vw;
+
+    right:18%;
+
+    bottom:-20vw;
+
+    background:
+        rgba(202,76,255,.035);
+}
+
+
+.sxv42-noise{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:.022;
+
+    background-image:
+
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.48'/%3E%3C/svg%3E");
+}
+
+
+.sxv42-vignette{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        radial-gradient(
+            ellipse at center,
+            transparent 28%,
+            rgba(2,2,7,.22) 64%,
+            rgba(2,2,7,.88) 100%
+        );
+}
+
+
+/* =========================================================
+   POINTER
+========================================================= */
+
+.sxv42-pointer{
+
+    position:absolute;
+
+    z-index:4;
+
+    left:0;
+
+    top:0;
+
+    width:520px;
+
+    height:520px;
+
+    margin:
+        -260px 0 0 -260px;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(57,124,255,.15),
+            rgba(118,90,255,.085) 34%,
+            rgba(202,76,255,.025) 56%,
+            transparent 73%
+        );
+
+    filter:blur(50px);
+
+    mix-blend-mode:screen;
+
+    transition:
+        opacity .3s ease;
+
+    will-change:
+        opacity,
+        transform;
+}
+
+
+.sxv42.pointer-active
+.sxv42-pointer{
+
+    opacity:1;
+}
+
+
+/* =========================================================
+   TOP
+========================================================= */
+
+.sxv42-top{
+
+    position:absolute;
+
+    z-index:50;
+
+    top:
+        clamp(100px,11vh,132px);
+
+    left:
+        clamp(28px,4vw,64px);
+
+    right:
+        clamp(28px,4vw,64px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    pointer-events:none;
+
+    will-change:opacity;
+}
+
+
+.sxv42-index{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    color:
+        rgba(255,255,255,.29);
+
+    font-size:7px;
+
+    font-weight:700;
+
+    letter-spacing:.19em;
+}
+
+
+.sxv42-index > i{
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#846fff;
+
+    box-shadow:
+        0 0 12px
+        rgba(132,111,255,.88);
+}
+
+
+.sxv42-counter{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    color:
+        rgba(255,255,255,.17);
+
+    font-size:8px;
+
+    letter-spacing:.14em;
+}
+
+
+.sxv42-counter i{
+
+    font-style:normal;
+}
+
+
+.sxv42-current{
+
+    color:
+        rgba(255,255,255,.84);
+}
+
+
+/* =========================================================
+   GHOST
+========================================================= */
+
+.sxv42-ghost{
+
+    position:absolute;
+
+    z-index:1;
+
+    left:50%;
+
+    top:52%;
+
+    transform:
+        translate(-50%,-50%);
+
+    color:
+        rgba(255,255,255,.016);
+
+    font-size:
+        clamp(145px,20vw,380px);
+
+    line-height:.7;
+
+    font-weight:900;
+
+    letter-spacing:-.085em;
+
+    white-space:nowrap;
+
+    pointer-events:none;
+
+    user-select:none;
+
+    will-change:
+        opacity,
+        transform;
+}
+
+
+/* =========================================================
+   GRADIENT TEXT
+========================================================= */
+
+.sxv42-gradient{
+
+    color:transparent;
+
+    -webkit-text-fill-color:transparent;
+
+    background:
+
+        linear-gradient(
+            100deg,
+            var(--blue) 0%,
+            var(--violet) 34%,
+            var(--pink) 70%,
+            var(--coral) 100%
+        );
+
+    -webkit-background-clip:text;
+
+    background-clip:text;
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.sxv42-intro{
+
+    position:absolute;
+
+    z-index:15;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:
+        120px 24px
+        90px;
+
+    text-align:center;
+
+    pointer-events:none;
+
+    will-change:
+        opacity,
+        transform;
+}
+
+
+.sxv42-intro-kicker{
+
+    display:block;
+
+    margin-bottom:21px;
+
+    color:
+        rgba(151,126,255,.74);
+
+    font-size:7px;
+
+    font-weight:750;
+
+    letter-spacing:.20em;
+}
+
+
+.sxv42-intro h2{
+
+    margin:0;
+
+    color:#f7f7fa;
+
+    font-size:
+        clamp(58px,7.4vw,134px);
+
+    line-height:.84;
+
+    letter-spacing:-.072em;
+
+    font-weight:820;
+
+    text-transform:uppercase;
+}
+
+
+.sxv42-mask{
+
+    display:block;
+
+    overflow:hidden;
+
+    padding:
+        .13em .05em;
+
+    margin:
+        -.13em -.05em;
+}
+
+
+.sxv42-intro-line{
+
+    display:block;
+
+    will-change:
+        opacity,
+        transform,
+        filter,
+        letter-spacing;
+}
+
+
+.sxv42-intro-copy{
+
+    width:min(710px,92%);
+
+    margin:
+        30px auto 0;
+
+    color:
+        rgba(226,229,240,.60);
+
+    font-size:
+        clamp(13px,.95vw,16px);
+
+    line-height:1.72;
+
+    text-wrap:balance;
+}
+
+
+.sxv42-intro-hint{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-top:30px;
+
+    color:
+        rgba(255,255,255,.27);
+
+    font-size:6px;
+
+    font-weight:700;
+
+    letter-spacing:.18em;
+}
+
+
+.sxv42-intro-hint i{
+
+    width:46px;
+
+    height:1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--violet),
+            var(--pink)
+        );
+}
+
+
+/* =========================================================
+   DESKTOP EXPERIENCE
+
+   IMPORTANT:
+   Text and image now have separate territories.
+========================================================= */
+
+.sxv42-experience{
+
+    position:absolute;
+
+    z-index:20;
+
+    inset:
+        clamp(150px,16vh,180px)
+        clamp(32px,4vw,68px)
+        clamp(76px,8vh,94px);
+
+    display:grid;
+
+    grid-template-columns:
+        118px
+        minmax(400px,.91fr)
+        minmax(500px,1.09fr);
+
+    gap:
+        clamp(38px,3.5vw,70px);
+
+    align-items:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    will-change:
+        opacity,
+        transform;
+}
+
+
+/* =========================================================
+   RAIL
+========================================================= */
+
+.sxv42-rail{
+
+    position:relative;
+
+    align-self:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:7px;
+}
+
+
+.sxv42-rail::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:13px;
+
+    top:15px;
+
+    bottom:15px;
+
+    width:1px;
+
+    background:
+        rgba(255,255,255,.07);
+}
+
+
+.sxv42-rail button{
+
+    position:relative;
+
+    appearance:none;
+
+    border:0;
+
+    outline:0;
+
+    padding:9px 0;
+
+    background:transparent;
+
+    display:grid;
+
+    grid-template-columns:
+        28px 1fr;
+
+    align-items:center;
+
+    gap:10px;
+
+    text-align:left;
+
+    color:
+        rgba(255,255,255,.24);
+
+    cursor:pointer;
+
+    font-family:inherit;
+}
+
+
+.sxv42-rail button span{
+
+    position:relative;
+
+    z-index:2;
+
+    width:27px;
+
+    height:27px;
+
+    display:grid;
+
+    place-items:center;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(255,255,255,.10);
+
+    background:#090a12;
+
+    color:
+        rgba(255,255,255,.38);
+
+    font-size:6px;
+
+    font-weight:700;
+
+    letter-spacing:.08em;
+
+    transition:
+
+        transform .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+
+.sxv42-rail button strong{
+
+    color:
+        rgba(255,255,255,.27);
+
+    font-size:6px;
+
+    font-weight:700;
+
+    letter-spacing:.13em;
+
+    transition:
+        color .3s ease,
+        transform .3s ease;
+}
+
+
+.sxv42-rail button.is-active span{
+
+    color:#fff;
+
+    border-color:transparent;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--violet) 52%,
+            var(--pink)
+        );
+
+    transform:
+        scale(1.13);
+
+    box-shadow:
+
+        0 0 0 4px
+        rgba(118,90,255,.07),
+
+        0 10px 28px
+        rgba(87,63,218,.30);
+}
+
+
+.sxv42-rail button.is-active strong{
+
+    color:
+        rgba(255,255,255,.94);
+
+    transform:
+        translateX(4px);
+}
+
+
+/* =========================================================
+   COPY
+========================================================= */
+
+.sxv42-copy-area{
+
+    position:relative;
+
+    min-width:0;
+
+    height:
+        min(500px,60vh);
+
+    min-height:400px;
+}
+
+
+.sxv42-copy-scene{
+
+    position:absolute;
+
+    inset:0;
+
+    min-width:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxv42-copy-scene small{
+
+    display:block;
+
+    margin-bottom:18px;
+
+    color:
+        rgba(153,127,255,.80);
+
+    font-size:7px;
+
+    font-weight:750;
+
+    letter-spacing:.20em;
+}
+
+
+/* =========================================================
+   HEADING FIX
+========================================================= */
+
+.sxv42-copy-scene h3{
+
+    width:100%;
+
+    max-width:690px;
+
+    margin:0;
+
+    color:#f7f7fa;
+
+    font-size:
+        clamp(42px,3.85vw,76px);
+
+    line-height:.88;
+
+    font-weight:820;
+
+    letter-spacing:-.06em;
+
+    text-transform:uppercase;
+}
+
+
+.sxv42-copy-scene h3 > span{
+
+    display:block;
+
+    max-width:100%;
+
+    will-change:
+        opacity,
+        transform,
+        filter,
+        letter-spacing;
+}
+
+
+/* PERFORMANCE must never wrap */
+
+.sxv42-copy-scene[data-cap="0"]
+h3 > span{
+
+    white-space:nowrap;
+}
+
+
+/* PERFORMANCE optical adjustment */
+
+.sxv42-copy-scene[data-cap="0"] h3{
+
+    font-size:
+        clamp(40px,3.65vw,72px);
+}
+
+
+/* SEO long line */
+
+.sxv42-copy-scene[data-cap="1"] h3{
+
+    font-size:
+        clamp(40px,3.65vw,72px);
+}
+
+
+/* =========================================================
+   BODY
+========================================================= */
+
+.sxv42-copy-scene p{
+
+    width:min(500px,100%);
+
+    margin:
+        28px 0 0;
+
+    color:
+        rgba(232,234,244,.66);
+
+    font-size:
+        clamp(12.5px,.9vw,15px);
+
+    line-height:1.70;
+
+    text-wrap:balance;
+}
+
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.sxv42-tags{
+
+    display:flex;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:9px;
+
+    margin-top:20px;
+
+    color:
+        rgba(255,255,255,.36);
+
+    font-size:5.8px;
+
+    font-weight:720;
+
+    letter-spacing:.15em;
+}
+
+
+.sxv42-tags i{
+
+    width:3px;
+
+    height:3px;
+
+    border-radius:50%;
+
+    background:
+        rgba(137,109,255,.78);
+
+    box-shadow:
+        0 0 7px
+        rgba(118,90,255,.42);
+}
+
+
+/* =========================================================
+   PREMIUM CTA
+========================================================= */
+
+.sxv42-action{
+
+    position:relative;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:14px;
+
+    width:max-content;
+
+    min-height:47px;
+
+    margin-top:31px;
+
+    padding:
+        0 7px
+        0 19px;
+
+    overflow:hidden;
+
+    isolation:isolate;
+
+    border:
+        1px solid transparent;
+
+    border-radius:999px;
+
+    color:
+        rgba(255,255,255,.94) !important;
+
+    text-decoration:none !important;
+
+    background:
+
+        linear-gradient(
+            #080910,
+            #080910
+        )
+        padding-box,
+
+        linear-gradient(
+            105deg,
+            var(--blue),
+            var(--violet) 47%,
+            var(--pink)
+        )
+        border-box;
+
+    box-shadow:
+
+        0 8px 28px
+        rgba(0,0,0,.27),
+
+        0 0 22px
+        rgba(118,90,255,.10);
+
+    font-size:6.3px;
+
+    font-weight:760;
+
+    letter-spacing:.16em;
+
+    transition:
+
+        transform .35s
+        cubic-bezier(.2,.8,.2,1),
+
+        box-shadow .35s ease;
+}
+
+
+.sxv42-action::before{
+
+    content:"";
+
+    position:absolute;
+
+    z-index:-1;
+
+    left:-50%;
+
+    top:-120%;
+
+    width:40%;
+
+    height:340%;
+
+    transform:
+        rotate(21deg);
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.12),
+            transparent
+        );
+
+    transition:
+
+        left .65s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+
+.sxv42-action:hover::before{
+
+    left:115%;
+}
+
+
+.sxv42-action b{
+
+    display:grid;
+
+    place-items:center;
+
+    width:33px;
+
+    height:33px;
+
+    flex:0 0 auto;
+
+    border-radius:50%;
+
+    color:#fff;
+
+    font-size:14px;
+
+    font-weight:400;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--violet) 52%,
+            var(--pink)
+        );
+
+    box-shadow:
+
+        0 6px 18px
+        rgba(104,74,238,.34);
+
+    transition:
+
+        transform .35s
+        cubic-bezier(.2,.8,.2,1),
+
+        box-shadow .35s ease;
+}
+
+
+.sxv42-action:hover{
+
+    transform:
+        translate3d(0,-2px,0);
+
+    box-shadow:
+
+        0 13px 34px
+        rgba(0,0,0,.32),
+
+        0 0 32px
+        rgba(118,90,255,.16);
+}
+
+
+.sxv42-action:hover b{
+
+    transform:
+        translate3d(2px,-2px,0);
+
+    box-shadow:
+
+        0 8px 23px
+        rgba(104,74,238,.44);
+}
+
+
+/* =========================================================
+   MOBILE MEDIA HIDDEN ON DESKTOP
+========================================================= */
+
+.sxv42-mobile-media{
+
+    display:none;
+}
+
+
+/* =========================================================
+   ART SHELL
+========================================================= */
+
+.sxv42-art-shell{
+
+    position:relative;
+
+    min-width:0;
+
+    width:100%;
+
+    height:
+        min(600px,66vh);
+
+    min-height:460px;
+
+    overflow:hidden;
+
+    border:
+        1px solid
+        rgba(255,255,255,.075);
+
+    border-radius:
+        clamp(26px,2.6vw,40px);
+
+    background:
+
+        radial-gradient(
+            circle at 50% 48%,
+            rgba(118,90,255,.075),
+            transparent 38%
+        ),
+
+        linear-gradient(
+            145deg,
+            rgba(12,14,24,.94),
+            rgba(5,6,12,.96)
+        );
+
+    box-shadow:
+
+        0 42px 120px
+        rgba(0,0,0,.40),
+
+        0 12px 48px
+        rgba(53,37,130,.10),
+
+        inset 0 1px 0
+        rgba(255,255,255,.045);
+
+    backdrop-filter:
+        blur(20px);
+
+    transform-style:preserve-3d;
+
+    transform-origin:center;
+
+    will-change:transform;
+}
+
+
+.sxv42-art-shell::before{
+
+    content:"";
+
+    position:absolute;
+
+    z-index:3;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,.026),
+            transparent 27%,
+            transparent 67%,
+            rgba(118,90,255,.035)
+        );
+}
+
+
+/* =========================================================
+   ART GRID
+========================================================= */
+
+.sxv42-art-grid{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:0;
+
+    opacity:.16;
+
+    background-image:
+
+        linear-gradient(
+            rgba(255,255,255,.022) 1px,
+            transparent 1px
+        ),
+
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.022) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        48px 48px;
+
+    mask-image:
+
+        radial-gradient(
+            ellipse at center,
+            black,
+            transparent 80%
+        );
+}
+
+
+/* =========================================================
+   ART TOP
+========================================================= */
+
+.sxv42-art-top{
+
+    position:absolute;
+
+    z-index:30;
+
+    left:26px;
+
+    right:26px;
+
+    top:19px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding-bottom:14px;
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.055);
+
+    color:
+        rgba(255,255,255,.24);
+
+    font-size:5.8px;
+
+    font-weight:720;
+
+    letter-spacing:.16em;
+}
+
+
+.sxv42-art-top > div{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+}
+
+
+.sxv42-art-top i{
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#846fff;
+
+    box-shadow:
+        0 0 12px
+        rgba(132,111,255,.90);
+}
+
+
+.sxv42-art-label{
+
+    color:
+        rgba(255,255,255,.55);
+
+    font-size:inherit;
+
+    font-weight:720;
+}
+
+
+/* =========================================================
+   IMAGE FRAME
+========================================================= */
+
+.sxv42-image-frame{
+
+    position:absolute;
+
+    z-index:10;
+
+    left:18px;
+
+    right:18px;
+
+    top:62px;
+
+    bottom:47px;
+
+    overflow:hidden;
+
+    border-radius:
+        clamp(16px,1.45vw,23px);
+
+    border:
+        1px solid
+        rgba(255,255,255,.055);
+
+    background:#05060c;
+
+    box-shadow:
+
+        0 20px 55px
+        rgba(0,0,0,.30),
+
+        inset 0 1px 0
+        rgba(255,255,255,.03);
+}
+
+
+/* =========================================================
+   ARTWORK
+========================================================= */
+
+.sxv42-art{
+
+    position:absolute;
+
+    inset:0;
+
+    margin:0;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    transform-origin:center;
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxv42-art img{
+
+    position:absolute;
+
+    inset:-2%;
+
+    display:block;
+
+    width:104%;
+
+    height:104%;
+
+    object-fit:cover;
+
+    object-position:center;
+
+    user-select:none;
+
+    pointer-events:none;
+
+    filter:
+
+        saturate(1.06)
+
+        contrast(1.05)
+
+        brightness(.94);
+
+    transform-origin:center;
+
+    will-change:transform;
+}
+
+
+/* Individual positioning */
+
+.sxv42-art[data-art="0"] img{
+
+    object-position:center center;
+}
+
+
+.sxv42-art[data-art="1"] img{
+
+    object-position:center center;
+}
+
+
+.sxv42-art[data-art="2"] img{
+
+    object-position:center center;
+}
+
+
+.sxv42-art[data-art="3"] img{
+
+    object-position:center center;
+}
+
+
+.sxv42-art[data-art="4"] img{
+
+    object-position:center center;
+}
+
+
+.sxv42-art[data-art="5"] img{
+
+    object-position:center center;
+}
+
+
+/* =========================================================
+   IMAGE SHADE
+========================================================= */
+
+.sxv42-image-shade{
+
+    position:absolute;
+
+    z-index:15;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(4,5,11,.17),
+            transparent 15%,
+            transparent 80%,
+            rgba(4,5,11,.18)
+        ),
+
+        linear-gradient(
+            180deg,
+            rgba(4,5,11,.12),
+            transparent 20%,
+            transparent 74%,
+            rgba(4,5,11,.30)
+        );
+}
+
+
+.sxv42-image-glass{
+
+    position:absolute;
+
+    z-index:16;
+
+    inset:0;
+
+    pointer-events:none;
+
+    box-shadow:
+
+        inset 0 0 60px
+        rgba(2,2,7,.17);
+}
+
+
+/* =========================================================
+   SIDE SIGNAL
+========================================================= */
+
+.sxv42-signal{
+
+    position:absolute;
+
+    z-index:28;
+
+    right:14px;
+
+    top:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    transform:
+        translateY(-50%)
+        rotate(90deg);
+
+    transform-origin:right center;
+
+    opacity:.45;
+}
+
+
+.sxv42-signal i{
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#9f87ff;
+
+    box-shadow:
+        0 0 11px
+        rgba(118,90,255,.95);
+}
+
+
+.sxv42-signal span{
+
+    width:36px;
+
+    height:1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(118,90,255,.72),
+            transparent
+        );
+}
+
+
+/* =========================================================
+   ART BOTTOM
+========================================================= */
+
+.sxv42-art-bottom{
+
+    position:absolute;
+
+    z-index:30;
+
+    left:26px;
+
+    right:26px;
+
+    bottom:18px;
+
+    display:grid;
+
+    grid-template-columns:
+        27px
+        1fr
+        auto;
+
+    align-items:center;
+
+    gap:13px;
+
+    color:
+        rgba(255,255,255,.24);
+
+    font-size:5.6px;
+
+    font-weight:700;
+
+    letter-spacing:.14em;
+}
+
+
+.sxv42-art-progress{
+
+    height:1px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.055);
+}
+
+
+.sxv42-art-progress i{
+
+    display:block;
+
+    width:16.666%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--violet),
+            var(--pink),
+            var(--coral)
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(118,90,255,.30);
+
+    will-change:width;
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.sxv42-final{
+
+    position:absolute;
+
+    z-index:25;
+
+    left:50%;
+
+    top:50%;
+
+    width:min(1050px,87vw);
+
+    transform:
+        translate3d(
+            -50%,
+            calc(-50% + 26px),
+            0
+        );
+
+    opacity:0;
+
+    text-align:center;
+
+    pointer-events:none;
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.sxv42-final small{
+
+    display:block;
+
+    margin-bottom:20px;
+
+    color:
+        rgba(153,126,255,.76);
+
+    font-size:7px;
+
+    font-weight:750;
+
+    letter-spacing:.20em;
+}
+
+
+.sxv42-final strong{
+
+    display:block;
+
+    color:#f7f7fa;
+
+    font-size:
+        clamp(57px,7vw,128px);
+
+    line-height:.84;
+
+    letter-spacing:-.07em;
+
+    font-weight:840;
+
+    text-transform:uppercase;
+}
+
+
+.sxv42-final strong > .sxv42-gradient{
+
+    display:block;
+}
+
+
+.sxv42-final p{
+
+    width:min(620px,90%);
+
+    margin:
+        28px auto 0;
+
+    color:
+        rgba(226,229,240,.50);
+
+    font-size:
+        clamp(12px,.85vw,14px);
+
+    line-height:1.7;
+}
+
+
+/* =========================================================
+   BOTTOM
+========================================================= */
+
+.sxv42-bottom{
+
+    position:absolute;
+
+    z-index:40;
+
+    left:
+        clamp(30px,4vw,64px);
+
+    right:
+        clamp(30px,4vw,64px);
+
+    bottom:
+        clamp(23px,3vh,36px);
+
+    display:grid;
+
+    grid-template-columns:
+        auto
+        1fr
+        auto;
+
+    align-items:center;
+
+    gap:14px;
+
+    color:
+        rgba(255,255,255,.19);
+
+    font-size:5.5px;
+
+    font-weight:720;
+
+    letter-spacing:.15em;
+
+    pointer-events:none;
+}
+
+
+.sxv42-bottom-progress{
+
+    height:1px;
+
+    overflow:hidden;
+
+    background:
+        rgba(255,255,255,.05);
+}
+
+
+.sxv42-bottom-progress i{
+
+    display:block;
+
+    width:0;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--violet),
+            var(--pink),
+            var(--coral)
+        );
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media(min-width:1500px){
+
+    .sxv42-experience{
+
+        grid-template-columns:
+            120px
+            minmax(430px,.92fr)
+            minmax(570px,1.08fr);
+
+        gap:
+            clamp(46px,3.8vw,76px);
+    }
+
+
+    .sxv42-copy-scene h3{
+
+        max-width:720px;
+    }
+
+
+    .sxv42-copy-scene[data-cap="0"] h3{
+
+        font-size:
+            clamp(52px,3.65vw,74px);
+    }
+
+}
+
+
+/* =========================================================
+   NORMAL LAPTOP / DESKTOP
+========================================================= */
+
+@media(
+    min-width:1101px
+)
+and
+(
+    max-width:1499px
+){
+
+    .sxv42-experience{
+
+        grid-template-columns:
+            95px
+            minmax(350px,.90fr)
+            minmax(460px,1.10fr);
+
+        gap:
+            clamp(28px,2.8vw,47px);
+    }
+
+
+    .sxv42-copy-scene h3{
+
+        font-size:
+            clamp(40px,3.65vw,63px);
+    }
+
+
+    .sxv42-copy-scene[data-cap="0"] h3{
+
+        font-size:
+            clamp(38px,3.42vw,59px);
+    }
+
+
+    .sxv42-copy-scene[data-cap="1"] h3{
+
+        font-size:
+            clamp(38px,3.45vw,60px);
+    }
+
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+========================================================= */
+
+@media(
+    min-width:768px
+)
+and
+(
+    max-width:1100px
+){
+
+    .sxv42-experience{
+
+        grid-template-columns:
+            minmax(285px,.83fr)
+            minmax(390px,1.17fr);
+
+        gap:24px;
+
+        left:30px;
+
+        right:30px;
+    }
+
+
+    .sxv42-rail{
+
+        display:none;
+    }
+
+
+    .sxv42-copy-scene h3,
+    .sxv42-copy-scene[data-cap="0"] h3,
+    .sxv42-copy-scene[data-cap="1"] h3{
+
+        font-size:
+            clamp(34px,4.4vw,49px);
+
+        letter-spacing:-.052em;
+    }
+
+
+    .sxv42-art-shell{
+
+        min-height:420px;
+    }
+
+
+    .sxv42-art-top{
+
+        left:18px;
+
+        right:18px;
+    }
+
+
+    .sxv42-art-bottom{
+
+        left:18px;
+
+        right:18px;
+    }
+
+
+    .sxv42-action{
+
+        min-height:44px;
+
+        margin-top:25px;
+
+        padding:
+            0 7px
+            0 16px;
+    }
+
+
+    .sxv42-action b{
+
+        width:30px;
+
+        height:30px;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:767px){
+
+    .sxv42{
+
+        height:auto;
+
+        overflow:hidden;
+    }
+
+
+    .sxv42-stage{
+
+        position:relative;
+
+        top:auto;
+
+        height:auto;
+
+        min-height:0;
+
+        overflow:hidden;
+
+        padding:
+            92px 18px
+            90px;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE BACKGROUND
+    ----------------------------------------- */
+
+    .sxv42-grid{
+
+        opacity:.13;
+
+        background-size:
+            42px 42px;
+    }
+
+
+    .sxv42-glow-a{
+
+        width:100vw;
+
+        height:100vw;
+
+        right:-65vw;
+
+        top:10%;
+    }
+
+
+    .sxv42-glow-b{
+
+        width:95vw;
+
+        height:95vw;
+
+        left:-65vw;
+
+        bottom:35%;
+    }
+
+
+    .sxv42-pointer{
+
+        display:none;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE TOP
+    ----------------------------------------- */
+
+    .sxv42-top{
+
+        position:relative;
+
+        top:auto;
+
+        left:auto;
+
+        right:auto;
+
+        margin-bottom:60px;
+    }
+
+
+    .sxv42-index{
+
+        margin:auto;
+    }
+
+
+    .sxv42-counter{
+
+        display:none;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE GHOST
+    ----------------------------------------- */
+
+    .sxv42-ghost{
+
+        top:225px;
+
+        font-size:31vw;
+
+        opacity:.45;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE INTRO
+    ----------------------------------------- */
+
+    .sxv42-intro{
+
+        position:relative;
+
+        inset:auto;
+
+        display:block;
+
+        padding:0;
+
+        margin-bottom:95px;
+
+        opacity:1 !important;
+
+        transform:none !important;
+    }
+
+
+    .sxv42-intro-kicker{
+
+        margin-bottom:17px;
+    }
+
+
+    .sxv42-intro h2{
+
+        font-size:
+            clamp(40px,12vw,58px);
+
+        line-height:.91;
+
+        letter-spacing:-.06em;
+    }
+
+
+    .sxv42-intro-line{
+
+        opacity:1 !important;
+
+        transform:none !important;
+
+        filter:none !important;
+
+        letter-spacing:-.06em !important;
+    }
+
+
+    .sxv42-intro-copy{
+
+        width:100%;
+
+        max-width:420px;
+
+        margin-top:24px;
+
+        font-size:12px;
+
+        line-height:1.68;
+
+        opacity:1 !important;
+
+        transform:none !important;
+    }
+
+
+    .sxv42-intro-hint{
+
+        justify-content:center;
+
+        margin-top:24px;
+
+        opacity:1 !important;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE EXPERIENCE
+    ----------------------------------------- */
+
+    .sxv42-experience{
+
+        position:relative;
+
+        inset:auto;
+
+        display:block;
+
+        opacity:1 !important;
+
+        transform:none !important;
+
+        pointer-events:auto !important;
+    }
+
+
+    .sxv42-rail{
+
+        display:none;
+    }
+
+
+    .sxv42-copy-area{
+
+        height:auto;
+
+        min-height:0;
+    }
+
+
+    .sxv42-copy-scene{
+
+        position:relative;
+
+        inset:auto;
+
+        display:block;
+
+        width:100%;
+
+        opacity:1 !important;
+
+        transform:none !important;
+
+        filter:none !important;
+
+        pointer-events:auto !important;
+
+        padding-bottom:0;
+
+        margin-bottom:105px;
+    }
+
+
+    .sxv42-copy-scene:last-child{
+
+        margin-bottom:30px;
+    }
+
+
+    .sxv42-copy-scene small{
+
+        display:block;
+
+        margin-bottom:14px;
+
+        opacity:1 !important;
+
+        transform:none !important;
+    }
+
+
+    .sxv42-copy-scene h3,
+    .sxv42-copy-scene[data-cap="0"] h3,
+    .sxv42-copy-scene[data-cap="1"] h3{
+
+        width:100%;
+
+        max-width:100%;
+
+        font-size:
+            clamp(37px,11vw,53px);
+
+        line-height:.91;
+
+        letter-spacing:-.055em;
+    }
+
+
+    .sxv42-copy-scene[data-cap="0"]
+    h3 > span{
+
+        white-space:normal;
+    }
+
+
+    .sxv42-copy-scene h3 > span{
+
+        opacity:1 !important;
+
+        transform:none !important;
+
+        filter:none !important;
+
+        letter-spacing:-.055em !important;
+    }
+
+
+    .sxv42-copy-scene p{
+
+        width:100%;
+
+        max-width:420px;
+
+        margin-top:21px;
+
+        font-size:12px;
+
+        line-height:1.68;
+
+        opacity:1 !important;
+
+        transform:none !important;
+
+        filter:none !important;
+    }
+
+
+    .sxv42-tags{
+
+        margin-top:17px;
+
+        gap:8px;
+
+        opacity:1 !important;
+
+        transform:none !important;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE CTA
+    ----------------------------------------- */
+
+    .sxv42-action{
+
+        min-height:46px;
+
+        margin-top:25px;
+
+        padding:
+            0 7px
+            0 17px;
+
+        font-size:6px;
+
+        opacity:1 !important;
+
+        transform:none !important;
+    }
+
+
+    .sxv42-action b{
+
+        width:31px;
+
+        height:31px;
+    }
+
+
+    /* -----------------------------------------
+       HIDE DESKTOP ART
+    ----------------------------------------- */
+
+    .sxv42-art-shell{
+
+        display:none;
+    }
+
+
+    /* -----------------------------------------
+       MOBILE IMAGES
+    ----------------------------------------- */
+
+    .sxv42-mobile-media{
+
+        position:relative;
+
+        display:block;
+
+        width:100%;
+
+        aspect-ratio:1.2 / 1;
+
+        margin-top:32px;
+
+        overflow:hidden;
+
+        border-radius:22px;
+
+        border:
+            1px solid
+            rgba(255,255,255,.075);
+
+        background:#080910;
+
+        box-shadow:
+
+            0 22px 50px
+            rgba(0,0,0,.34),
+
+            0 0 35px
+            rgba(118,90,255,.05);
+    }
+
+
+    .sxv42-mobile-media::after{
+
+        content:"";
+
+        position:absolute;
+
+        inset:0;
+
+        pointer-events:none;
+
+        background:
+
+            linear-gradient(
+                180deg,
+                transparent 65%,
+                rgba(2,2,7,.22)
+            ),
+
+            radial-gradient(
+                circle at 75% 25%,
+                rgba(118,90,255,.05),
+                transparent 40%
+            );
+    }
+
+
+    .sxv42-mobile-media img{
+
+        display:block;
+
+        width:100%;
+
+        height:100%;
+
+        object-fit:cover;
+
+        object-position:center;
+
+        filter:
+
+            saturate(1.04)
+
+            contrast(1.04)
+
+            brightness(.94);
+    }
+
+
+    /* -----------------------------------------
+       MOBILE FINAL
+    ----------------------------------------- */
+
+    .sxv42-final{
+
+        position:relative;
+
+        left:auto;
+
+        top:auto;
+
+        width:100%;
+
+        margin-top:80px;
+
+        transform:none !important;
+
+        opacity:1 !important;
+
+        filter:none !important;
+    }
+
+
+    .sxv42-final small{
+
+        margin-bottom:17px;
+    }
+
+
+    .sxv42-final strong{
+
+        font-size:
+            clamp(39px,11vw,56px);
+
+        line-height:.91;
+
+        letter-spacing:-.055em;
+    }
+
+
+    .sxv42-final p{
+
+        margin-top:22px;
+
+        font-size:11.5px;
+    }
+
+
+    .sxv42-bottom{
+
+        display:none;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL MOBILE
+========================================================= */
+
+@media(max-width:390px){
+
+    .sxv42-stage{
+
+        padding-left:15px;
+
+        padding-right:15px;
+    }
+
+
+    .sxv42-copy-scene h3,
+    .sxv42-copy-scene[data-cap="0"] h3,
+    .sxv42-copy-scene[data-cap="1"] h3{
+
+        font-size:
+            clamp(34px,10.6vw,44px);
+    }
+
+
+    .sxv42-mobile-media{
+
+        aspect-ratio:1.12 / 1;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media(prefers-reduced-motion:reduce){
+
+    .sxv42 *,
+    .sxv42 *::before,
+    .sxv42 *::after{
+
+        animation:none !important;
+
+        transition:none !important;
+    }
+
+}
+
+
+/* Services chapter */
+#capabilities :is(.sxv42-ghost,.sxv42-grid,.sxv42-noise,.sxv42-intro-kicker,.sxv42-intro-hint,.sxv42-art-top,.sxv42-art-bottom,.sxv42-art-grid,.sxv42-bottom,.sxv42-counter,.sxv42-tags){display:none}
+#capabilities .sxv42-top{justify-content:center;top:16%}
+#capabilities .sxv42-index{font-size:10px;color:#bcbad1;letter-spacing:.2em}
+#capabilities :is(h2,h3,.sxv42-final strong){font-family:InterDisplay,Arial,sans-serif;font-weight:900;line-height:.98}
+#capabilities :is(.sxv42-intro-line,h3>span){letter-spacing:-.045em!important}
+#capabilities .sxv42-gradient{background-image:linear-gradient(105deg,#8acfff,#988cff 36%,#cc93ff 65%,#ffa7dc);background-size:100%;background-clip:text;color:transparent}
+#capabilities :is(.sxv42-intro-copy,.sxv42-copy-scene p,.sxv42-final p){font-size:clamp(16px,1.3vw,20px);color:#d2d5e8;line-height:1.58;margin-top:24px}
+#capabilities .sxv42-intro-copy{max-width:510px;margin-inline:auto}
+#capabilities .sxv42-copy-scene small{font-size:10px;letter-spacing:.15em;color:#bfadff}
+#capabilities .sxv42-action{margin-top:26px;padding:5px 6px 5px 20px;border-radius:40px;border:1px solid #978df16b;background:#17152a;color:white;gap:18px;max-width:100%;width:fit-content}
+#capabilities .sxv42-action span{font-size:14px;letter-spacing:0;text-transform:none}
+#capabilities .sxv42-action:hover{background:#372763}
+#capabilities .sxv42-action b{font-size:18px}
+#capabilities .sxv42-action:focus-visible,#capabilities .sxv42-rail button:focus-visible{outline:2px solid #b197ff;outline-offset:4px}
+#capabilities .sxv42-mobile-media img{height:auto}
+@media(min-width:768px){
+ html[data-motion=full] #capabilities{height:465vh;scroll-margin-top:-100px}
+ #capabilities .sxv42-stage{min-height:0}
+ #capabilities .sxv42-intro h2{font-size:min(6.5vw,11vh)}
+ #capabilities .sxv42-experience{inset:21% 7vw 16%;grid-template-columns:45% 50%;gap:5%}
+ #capabilities .sxv42-copy-area{grid-column:1;min-height:0;height:100%}
+ #capabilities .sxv42-copy-scene h3{font-size:min(4.55vw,8vh,88px)}
+ #capabilities .sxv42-copy-scene p{max-width:405px}
+ #capabilities .sxv42-art-shell{grid-column:2;height:min(54vh,32vw);min-height:0;border-radius:18px;box-shadow:0 20px 80px #36177533}
+ #capabilities .sxv42-image-frame{inset:0;border:0;border-radius:inherit}
+ #capabilities .sxv42-rail{display:flex;position:absolute;flex-direction:row;justify-content:space-between;align-items:center;inset:auto 0 -11vh;gap:0;width:100%;z-index:50;border-top:1px solid #ffffff24}
+ #capabilities .sxv42-rail:before{display:none}
+ #capabilities .sxv42-rail button{display:flex;gap:8px;min-height:48px;padding:0 4px}
+ #capabilities .sxv42-rail button span{width:auto;height:auto;background:none;border:0;color:#b8a7ff;box-shadow:none;font-size:11px;transform:none}
+ #capabilities .sxv42-rail button strong{font-size:clamp(10px,.9vw,14px);letter-spacing:.06em;color:#a7a6bf;transform:none}
+ #capabilities .sxv42-rail button:is(.is-active,:hover) strong{color:white}
+ #capabilities .sxv42-rail button.is-active:after{content:"";position:absolute;inset:-1px 0 auto;background:linear-gradient(90deg,#87cdff,#b890ff,#ffa2e2);height:2px}
+}
+@media(max-width:767px){
+ #capabilities .sxv42-top{top:auto;margin-bottom:35px}
+ #capabilities .sxv42-intro h2{font-size:9.4vw}
+ #capabilities .sxv42-copy-scene h3{font-size:min(10.7vw,62px)}
+ #capabilities .sxv42-copy-scene{margin-bottom:62px}
+ #capabilities .sxv42-mobile-media{margin-top:26px;border-radius:16px}
+ #capabilities .sxv42-stage{background:#050510}
+ #capabilities .sxv42-world{display:none}
+}
+
+/* Keep the full device silhouettes visible at every breakpoint. */
+#capabilities .sxv42-art-shell{height:auto;aspect-ratio:4/3;width:min(100%,72vh);justify-self:center;background:#05030a;border:1px solid #c2a7ff1f;box-shadow:0 20px 64px #0005}
+#capabilities .sxv42-art img{inset:0;width:100%;height:100%;object-fit:contain;filter:none}
+#capabilities .sxv42-mobile-media{aspect-ratio:4/3;background:#05030a}
+#capabilities .sxv42-mobile-media img{display:block;width:100%;height:100%;object-fit:contain;transform:none}
+#capabilities .sxv42-aura{position:absolute;inset:8% -8%;background:radial-gradient(ellipse 36% 48% at 68% 52%,#9150ff24,transparent),radial-gradient(ellipse 28% 45% at 22% 64%,#388dff16,transparent);pointer-events:none}
+@media(max-width:767px){#capabilities .sxv42-stage{background:radial-gradient(ellipse 95% 15% at 90% 10%,#14102a,transparent),#050510}}
+#capabilities .sxv42-drift{
+ position:absolute;inset:-8% 0;pointer-events:none;
+ background:radial-gradient(ellipse 48% 14% at 26% 33%,#477bff30,transparent),
+            radial-gradient(ellipse 42% 20% at 74% 74%,#ad5bff36,transparent);
+}
+
+/* Blend the final service frame into the product chapter. */
+#capabilities .sxv42-stage:after{
+ content:"";position:absolute;inset:auto 0 0;height:min(23vh,170px);
+ background:linear-gradient(transparent,#050510);pointer-events:none;z-index:1
+}
+@media(max-width:767px){
+ #capabilities .sxv42-stage{padding-bottom:36px}
+ #capabilities .sxv42-final p{margin-bottom:0}
+ #capabilities .sxv42-final{position:relative;z-index:2}
+}
+
+html[data-motion=full] #sphonix-cms{z-index:16;background-color:#030309}
+
+#capabilities .sxv42-final small {
+  font-size: clamp(11px, 1vw, 16px);
+  line-height: 1.5;
+  letter-spacing: .12em;
+  color: #e4ddff;
+}
+#capabilities .sxv42-final p { color: #e1e0f2; }

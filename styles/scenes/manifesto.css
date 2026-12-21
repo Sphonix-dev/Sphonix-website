@@ -1,0 +1,84 @@
+
+.sx-approach{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#04040c,#070716 48%,#0b0919);color:#f7f7ff;padding:clamp(32px,5vh,70px) 7vw}
+.approach-inner{max-width:1500px;margin:auto}
+.sx-approach header{text-align:center}
+.sx-approach small{font:700 11px/1.5 Arial;letter-spacing:.16em;text-transform:uppercase;color:#c4bafa}
+.sx-approach :is(h2,h3){font:900 clamp(36px,4.45vw,82px)/1 InterDisplay,Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:18px 0 26px}
+.sx-approach em{font-style:normal;background:linear-gradient(106deg,#89cfff,#988cff 35%,#c996ff 66%,#ffacdb);background-clip:text;color:transparent}
+.approach-switch:not([hidden]){display:flex;justify-content:center;gap:clamp(12px,3vw,48px);margin-bottom:10px}
+.approach-switch button{padding:0 4px;min-height:44px;font:600 14px Arial;color:#aaaac0;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer}
+.approach-switch button:hover,.approach-switch button[aria-pressed=true]{color:white;border-image:linear-gradient(90deg,#68bdff,#df96ff) 1}
+.sx-approach article:not([hidden]){display:grid;grid-template-columns:48% 46%;gap:6%;align-items:center;padding:10px 0}
+.sx-approach h3{font-size:clamp(29px,3.55vw,64px);margin:16px 0 20px;line-height:1.03}
+.sx-approach p{font-size:clamp(16px,1.32vw,21px);line-height:1.6;color:#d2d5e8;max-width:450px;margin:0 0 24px}
+.sx-approach a{display:inline-flex;align-items:center;gap:18px;font-weight:600;text-decoration:none;border-bottom:1px solid #9680de;padding:10px 0}
+.sx-approach a span{color:#be9fff;font-size:20px}
+.focus-art{pointer-events:none;position:relative;display:grid;place-items:center;perspective:900px}
+.focus-art:before{content:"";position:absolute;inset:-30%;background:radial-gradient(ellipse,#553dbc55,transparent 69%);z-index:-1}
+.focus-art img{display:block;width:100%;height:auto;mask-image:radial-gradient(ellipse 66% 65%,black 55%,transparent 100%)}
+.focus-lens{position:absolute;width:96%;aspect-ratio:1;border-radius:50%;border:1px solid #a397ff80;transform:rotate(-18deg) rotateX(66deg);box-shadow:0 0 24px #6880ff24,inset 0 0 24px #aa72ff24;pointer-events:none}
+.focus-lens:before{content:"";position:absolute;left:3%;top:31%;width:7px;height:7px;background:#effaff;box-shadow:0 0 17px 5px #7261ff;border-radius:50%}
+@media(max-width:767px){
+ .sx-approach{padding:55px 6vw}
+ .sx-approach h2{font-size:9.2vw}
+ .approach-switch button{font-size:13px}
+ .approach-switch:not([hidden]){gap:12px;margin-bottom:8px}
+ .sx-approach article:not([hidden]){grid-template-columns:100%;gap:24px}
+ .sx-approach h3{font-size:8vw}
+ .focus-art{width:min(100%,410px);margin:auto}
+}
+
+@media(min-width:768px){.focus-art{width:min(100%,65vh);justify-self:center}.sx-approach h2{margin:14px 0 16px}}
+
+#manifesto {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding-block: 104px 28px;
+  scroll-margin-top: -100px;
+}
+#manifesto .approach-inner { width: 100%; min-width: 0; }
+#manifesto .approach-switch:not([hidden]) {
+  width: min(100%, 540px);
+  margin: 0 auto 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 5px;
+  gap: 5px;
+  background: #151528;
+  border: 1px solid #ffffff38;
+  border-radius: 32px;
+  position: relative;
+  z-index: 2;
+}
+#manifesto .approach-switch button {
+  border: 0;
+  border-radius: 26px;
+  min-height: 46px;
+  font-size: clamp(12px, 1.2vw, 16px);
+  color: #e6e5f6;
+}
+#manifesto .approach-switch button:hover { background: #32304d; }
+#manifesto .approach-switch button[aria-pressed=true] {
+  background: linear-gradient(110deg,#a4d4ff,#c3adff,#f6c2ee);
+  color: #100d23;
+  box-shadow: 0 2px 15px #a985ff40;
+}
+#manifesto .approach-switch button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+@media(min-width:768px) {
+  #manifesto .focus-art { width: min(100%, 54vh); }
+  #manifesto h2 { font-size: min(4.4vw,7vh); }
+  #manifesto h3 { font-size: min(3.55vw,5.5vh); }
+  #manifesto .focus-text { min-height: 300px; }
+  #manifesto article:not([hidden]) { padding: 0; }
+}
+@media(max-width:767px) {
+  #manifesto { padding: 94px 5vw 26px; }
+  #manifesto .focus-art { width: min(70%, 31svh); }
+  #manifesto .approach-switch:not([hidden]) { margin-bottom: 10px; }
+  #manifesto h2 { font-size: 8.3vw; margin: 10px 0 18px; }
+  #manifesto article:not([hidden]) { gap: 12px; }
+  #manifesto .focus-text small { display: none; }
+  #manifesto h3 { margin: 0 0 12px; }
+  #manifesto p { margin-bottom: 12px; }
+}

@@ -1,0 +1,2 @@
+
+(function(){var root=document.querySelector(".sxf12c");if(!root||root.dataset.motionReady==="1")return;root.dataset.motionReady="1";if(matchMedia("(prefers-reduced-motion:reduce)").matches){root.classList.add("sx-section-in");return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add("sx-section-in")})},{threshold:.14});io.observe(root)})();

@@ -1,0 +1,49 @@
+/* Compatibility shell only. Scene compositions/timelines remain source-faithful. */
+body.sphonix-site{margin:0;background:#020207;overflow-x:clip}
+body.sphonix-site .sx-cinema-nav{font-size:14px}
+body.sphonix-site .sx-cinema-mobile:not([open])>div{display:none!important}
+body.sphonix-site .sx6-copy{font-size:clamp(16px,1.3vw,19px);line-height:1.7}
+body.sphonix-site .sx6-kicker{font-size:12px}
+body.sphonix-site .sx6-status{font-size:12px}
+body.sphonix-site .sx6-content{padding-top:130px}
+body.sphonix-site .sx6-title{font-size:clamp(58px,7.6vw,132px)}
+body.sphonix-site .sx6-primary{min-height:48px}
+body.sphonix-site .sx6-primary span,body.sphonix-site .sx6-showreel span{font-size:12px}
+body.sphonix-site .sxv42-copy-scene p{font-size:clamp(16px,1.4vw,20px);line-height:1.7}
+body.sphonix-site .sxv42-action{min-height:44px}
+/* Complete semantic content remains readable if JS, WebGL or motion is unavailable. */
+html[data-motion=static] :is(.sx6,.sxg11x,.sxv42,.sxm42,.sxw52,.sxp6,.sxgd7){height:auto!important;min-height:0!important;overflow:visible!important;padding:100px 6vw 60px!important;position:relative!important;transform:none!important;opacity:1!important}
+html[data-motion=static] :is(.sx6-webgl,.sx6-fx,.sx6-ghost,.sx6-bottom,.sx6-handoff,.sxg11x-canvas,.sxg11x-fx,.sxg11x-logos,.sxg11x-bottom,.sxv42-world,.sxv42-ghost,.sxv42-art-shell,.sxv42-pointer,.sxv42-bottom,.sxm42-world,.sxm42-bloom,.sxm42-pointer,.sxm42-ghost,.sxm42-strike,.sxp6-world,.sxgd7-world){display:none!important}
+html[data-motion=static] :is(.sx6-content,.sx6-type-world,.sx6-support,.sxg11x-stage,.sxv42-stage,.sxv42-experience,.sxv42-copy-area,.sxm42-stage,.sxw52-stage,.sxp6-stage,.sxgd7-stage){position:relative!important;inset:auto!important;height:auto!important;min-height:0!important;width:100%!important;max-width:1200px!important;margin:auto!important;display:block!important;opacity:1!important;visibility:visible!important;transform:none!important;padding:0!important}
+html[data-motion=static] :is(.sxg11x-scene,.sxv42-intro,.sxv42-copy-scene,.sxv42-final,.sxm42-scene,.sxm42-diagnostic,.sxm42-final,.sxw52-intro,.sxw52-project,.sxp6-intro,.sxp6-step,.sxp6-final,.sxgd7-intro,.sxgd7-scene,.sxgd7-final){position:relative!important;inset:auto!important;width:100%!important;height:auto!important;margin:48px 0!important;opacity:1!important;visibility:visible!important;transform:none!important;pointer-events:auto!important}
+html[data-motion=static] main :is(h1,h2,h3,p,small,a,button,span){opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+html[data-motion=static] :is(.sx6-title,.sxv42-intro h2,.sxm42-old-title,.sxm42-new-title){font-size:clamp(40px,6vw,90px)!important}
+html[data-motion=static] .sxv42-rail{display:none!important}
+html[data-motion=static] .sxv42-mobile-media{display:block!important;position:relative!important;width:min(100%,680px)!important;height:auto!important;margin:28px 0!important}
+html[data-motion=static] .sxv42-mobile-media img{width:100%!important;height:auto!important}
+@media(max-width:767px){body.sphonix-site .sx6-title{font-size:clamp(36px,8vw,60px)}body.sphonix-site .sx6-kicker{font-size:10px;gap:6px}body.sphonix-site .sx6-copy{font-size:16px}body.sphonix-site .sx6-content{padding-top:130px}body.sphonix-site .sx6{min-height:780px}}
+@media(max-width:420px){body.sphonix-site .sx6-kicker{font-size:8px;gap:5px;letter-spacing:.11em;flex-wrap:nowrap}}
+html[data-motion=static] :is(.sxg11x,.sxv42,.sxm42,.sxw52,.sxp6,.sxgd7) *{position:static!important;inset:auto!important;transform:none!important;filter:none!important;opacity:1!important;visibility:visible!important;height:auto!important;min-height:0!important;max-width:100%!important}
+html[data-motion=static] :is(.sxg11x,.sxv42,.sxm42,.sxw52,.sxp6,.sxgd7) :is(article,header){margin-block:42px!important}
+html[data-motion=static] :is(.sxp6-copy-scene,.sxgd7-scene,.sxm42-row){display:block!important;margin:36px 0!important}
+html[data-motion=static] :is(.sxp6-system,.sxp6-map,.sxg11x-nav,.sxgd7-nav,.sxw52-nav,.sxv42-art-shell){display:none!important}
+html[data-motion=static] :is(.sxnote10,.sxnext11,.sxf12c) *{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+@font-face{font-family:InterDisplay;src:url('/fonts/inter-latin-900-normal.woff2') format('woff2');font-style:normal;font-weight:900;font-display:swap}
+#sphonix-growth .sx6-title{font-family:InterDisplay,Arial,sans-serif;font-weight:900;letter-spacing:-.064em;line-height:.88}
+#sphonix-growth .sx6-l3{background-image:linear-gradient(102deg,#69baff,#8371ff 25%,#da83ff 44%,#ffc3eb 51%,#a275ff 68%,#55a3ff)}
+#sphonix-growth .sx6-fx{background:radial-gradient(ellipse 36% 55% at 4% 52%,#214bda4d,transparent),radial-gradient(ellipse 36% 56% at 95% 44%,#9823d546,transparent)}
+#sphonix-growth .sx6-pointer-glow{filter:none;background:radial-gradient(circle,#9166ff38,transparent 65%)}
+.sx6-ring:before{content:"";position:absolute;inset:-2px;border:2px solid transparent;border-top-color:#93dfff;border-bottom-color:#ef86ff;border-radius:50%;animation:sxOrbit 2.3s linear infinite}
+@keyframes sxOrbit{to{transform:rotate(360deg)}}
+html.sx6-cursor-special .sx6-ring:before{animation-duration:.95s;box-shadow:0 0 18px #9671ff77}
+html .sx6-label{font-size:10px}
+html .sx6-label:empty{display:none}
+.sx6-pulse{position:fixed;pointer-events:none;width:30px;height:30px;margin:-15px;border-radius:50%;border:1px solid #a498ff;box-shadow:0 0 12px #8864ff;z-index:2147483646}
+@media(max-width:480px){body #sphonix-growth .sx6-title{font-size:9.2vw!important}}
+
+.sx6-scroll > i, .sxv42-bottom, .sxv42-art-progress {display:none!important}
+
+@media(min-width:768px){
+  html[data-motion=full] #growth-system {mask-image:linear-gradient(transparent,#000 10vh)}
+  html[data-motion=full] #growth-system .sxg11x-stage {box-shadow:inset 0 45px 60px -36px #191032}
+}
