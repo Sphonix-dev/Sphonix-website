@@ -27,15 +27,22 @@
       glow.setAttribute('aria-hidden', 'true');
       footer.prepend(glow);
       gsap.set(glow, { xPercent: -50, yPercent: -50, left: 0, top: 0 });
-      const moveX = gsap.quickTo(glow, 'x', { duration: .42, ease: 'power3.out' });
-      const moveY = gsap.quickTo(glow, 'y', { duration: .42, ease: 'power3.out' });
+      const moveX = gsap.quickTo(glow, 'x', { duration: .2, ease: 'power2.out' });
+      const moveY = gsap.quickTo(glow, 'y', { duration: .2, ease: 'power2.out' });
+      let fBounds = null;
+      footer.addEventListener('pointerenter', () => {
+        fBounds = footer.getBoundingClientRect();
+        gsap.to(glow, { opacity: 1, duration: .2, overwrite: 'auto' });
+      }, { passive: true });
       footer.addEventListener('pointermove', event => {
-        const bounds = footer.getBoundingClientRect();
-        moveX(event.clientX - bounds.left);
-        moveY(event.clientY - bounds.top);
-      });
-      footer.addEventListener('pointerenter', () => gsap.to(glow, { opacity: 1, overwrite: 'auto' }));
-      footer.addEventListener('pointerleave', () => gsap.to(glow, { opacity: 0, overwrite: 'auto' }));
+        if (!fBounds) fBounds = footer.getBoundingClientRect();
+        moveX(event.clientX - fBounds.left);
+        moveY(event.clientY - fBounds.top);
+      }, { passive: true });
+      footer.addEventListener('pointerleave', () => {
+        fBounds = null;
+        gsap.to(glow, { opacity: 0, duration: .2, overwrite: 'auto' });
+      }, { passive: true });
     }
   }
 
@@ -76,15 +83,17 @@
     const options = { passive: true, signal: events.signal };
     function follow(host, nodes, dx, dy) {
       if (!host || !nodes.length) return;
-      const x = gsap.quickTo(nodes, 'x', { duration: .6, ease: 'power3.out' });
-      const y = gsap.quickTo(nodes, 'y', { duration: .6, ease: 'power3.out' });
+      const x = gsap.quickTo(nodes, 'x', { duration: .26, ease: 'power2.out' });
+      const y = gsap.quickTo(nodes, 'y', { duration: .26, ease: 'power2.out' });
+      let bounds = null;
+      host.addEventListener('pointerenter', () => { bounds = host.getBoundingClientRect(); }, options);
       host.addEventListener('pointermove', e => {
         if (e.pointerType !== 'mouse') return;
-        const r = host.getBoundingClientRect();
-        x((e.clientX - r.left - r.width / 2) / r.width * dx);
-        y((e.clientY - r.top - r.height / 2) / r.height * dy);
+        if (!bounds) bounds = host.getBoundingClientRect();
+        x((e.clientX - bounds.left - bounds.width / 2) / bounds.width * dx);
+        y((e.clientY - bounds.top - bounds.height / 2) / bounds.height * dy);
       }, options);
-      host.addEventListener('pointerleave', () => { x(0); y(0); }, options);
+      host.addEventListener('pointerleave', () => { bounds = null; x(0); y(0); }, options);
     }
     const track = (host, art, x, y) => follow(document.querySelector(host), document.querySelectorAll(art), x, y);
     track('#manifesto', '#manifesto .focus-art img', 22, 14);
@@ -95,16 +104,20 @@
       glow.className = 'pointer-light';
       glow.setAttribute('aria-hidden', 'true');
       host.append(glow);
-      const x = gsap.quickTo(glow, 'x', { duration: .45 });
-      const y = gsap.quickTo(glow, 'y', { duration: .45 });
-      host.addEventListener('pointermove', e => {
-        if (e.pointerType !== 'mouse') return;
-        const r = host.getBoundingClientRect();
-        x(e.clientX - r.left);
-        y(e.clientY - r.top);
+      const x = gsap.quickTo(glow, 'x', { duration: .2, ease: 'power2.out' });
+      const y = gsap.quickTo(glow, 'y', { duration: .2, ease: 'power2.out' });
+      let bounds = null;
+      host.addEventListener('pointerenter', () => {
+        bounds = host.getBoundingClientRect();
         glow.style.opacity = '1';
       }, options);
-      host.addEventListener('pointerleave', () => { glow.style.opacity = '0'; }, options);
+      host.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return;
+        if (!bounds) bounds = host.getBoundingClientRect();
+        x(e.clientX - bounds.left);
+        y(e.clientY - bounds.top);
+      }, options);
+      host.addEventListener('pointerleave', () => { bounds = null; glow.style.opacity = '0'; }, options);
     }
     return () => {
       events.abort();

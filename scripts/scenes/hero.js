@@ -3327,6 +3327,12 @@ if(
 
 
     let following=false;
+    let lastTick=0;
+    let lastTarget=null;
+    let lastSpecial=null;
+    dot.style.willChange='transform';
+    ring.style.willChange='transform';
+    label.style.willChange='transform';
     ring.setAttribute('aria-hidden','true');
     label.setAttribute('aria-hidden','true');
     document.addEventListener('pointerdown', event=>{
@@ -3337,136 +3343,67 @@ if(
         pulse.style.top=event.clientY+'px';
         document.body.append(pulse);
         pulse.animate([{transform:'scale(.35)',opacity:1},{transform:'scale(3)',opacity:0}],
-            {duration:490,easing:'ease-out'}).onfinish=()=>pulse.remove();
-    });
-    function cursorLoop(){
+            {duration:360,easing:'ease-out'}).onfinish=()=>pulse.remove();
+    },{passive:true});
+    function cursorLoop(now){
+        const dt=lastTick ? Math.min(0.05, (now-lastTick)/1000) : 0.016;
+        lastTick=now;
+        const ease=1-Math.exp(-26*dt);
 
-        ringX +=
-            (mouseX-ringX)*.22;
+        ringX += (mouseX-ringX)*ease;
+        ringY += (mouseY-ringY)*ease;
 
+        ring.style.transform = `translate3d(${ringX}px,${ringY}px,0)`;
+        label.style.transform = `translate3d(${ringX+27}px,${ringY+21}px,0)`;
 
-        ringY +=
-            (mouseY-ringY)*.22;
-
-
-        dot.style.transform =
-
-            `translate3d(
-                ${mouseX}px,
-                ${mouseY}px,
-                0
-            )`;
-
-
-        ring.style.transform =
-
-            `translate3d(
-                ${ringX}px,
-                ${ringY}px,
-                0
-            )`;
-
-
-        label.style.transform =
-
-            `translate3d(
-                ${ringX+27}px,
-                ${ringY+21}px,
-                0
-            )`;
-
-
-        following=Math.hypot(mouseX-ringX,mouseY-ringY)>.1;
-        if(following) requestAnimationFrame(cursorLoop);
+        following=Math.hypot(mouseX-ringX,mouseY-ringY)>.35;
+        if(following){
+            requestAnimationFrame(cursorLoop);
+        } else {
+            ringX=mouseX;
+            ringY=mouseY;
+            ring.style.transform = `translate3d(${ringX}px,${ringY}px,0)`;
+            label.style.transform = `translate3d(${ringX+27}px,${ringY+21}px,0)`;
+            lastTick=0;
+        }
     }
 
-
-
     document.addEventListener(
-
         "pointermove",
-
         event=>{
+            mouseX = event.clientX;
+            mouseY = event.clientY;
 
-            mouseX =
-                event.clientX;
+            // Zero-lag primary cursor dot update
+            dot.style.transform = `translate3d(${mouseX}px,${mouseY}px,0)`;
 
+            if(!following){
+                following=true;
+                lastTick=0;
+                requestAnimationFrame(cursorLoop);
+            }
+            if(!root.classList.contains("sx6-cursor-visible")){
+                root.classList.add("sx6-cursor-visible");
+            }
 
-            mouseY =
-                event.clientY;
+            const target = event.target instanceof Element ? event.target : null;
+            if(target === lastTarget) return;
+            lastTarget = target;
 
-
-            if(!following) cursorLoop();
-            root.classList.add(
-                "sx6-cursor-visible"
-            );
-
-
-            const target =
-
-                event.target
-                instanceof Element
-
-                ? event.target
-
-                : null;
-
-
-            const special =
-
-                target
-
-                ? target.closest(
-                    "[data-sx6-cursor],[data-sxp-cursor],a,button,summary"
-                )
-
-                : null;
-
+            const special = target ? target.closest("[data-sx6-cursor],[data-sxp-cursor],a,button,summary") : null;
+            if(special === lastSpecial) return;
+            lastSpecial = special;
 
             if(special){
-
-                label.textContent =
-
-                    special.getAttribute(
-                        "data-sx6-cursor"
-                    )
-
-                    ||
-
-                    special.getAttribute(
-                        "data-sxp-cursor"
-                    )
-
-                    ||
-
-                    "";
-
-
-                root.classList.add(
-                    "sx6-cursor-special"
-                );
-
-            }
-
-            else{
-
+                label.textContent = special.getAttribute("data-sx6-cursor") || special.getAttribute("data-sxp-cursor") || "";
+                root.classList.add("sx6-cursor-special");
+            } else {
                 label.textContent="";
-
-
-                root.classList.remove(
-                    "sx6-cursor-special"
-                );
-
+                root.classList.remove("sx6-cursor-special");
             }
-
         },
-
-        {
-            passive:true
-        }
-
+        { passive:true }
     );
-
 
     document.documentElement
     .addEventListener(
